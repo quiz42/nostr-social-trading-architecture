@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="开放 Social Trading Protocol Tokenomics V0.1：收入路由、Buyback、Growth Vault、锁仓、供应量与解锁方案">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102a3a'/%3E%3Cpath d='M18 45V19h8l12 16V19h8v26h-8L26 29v16z' fill='%2375c7b8'/%3E%3C/svg%3E">
+  <title>Open Social Trading Protocol｜Tokenomics V0.1</title>
+  <style>
+    :root {
+      --ink: #15272f;
+      --muted: #66777a;
+      --navy: #102a3a;
+      --navy-deep: #091c29;
+      --teal: #1e887c;
+      --teal-soft: #dcefeb;
+      --coral: #db6b50;
+      --gold: #c5963d;
+      --paper: #fbfaf6;
+      --sand: #eee8dc;
+      --line: #d9d8d0;
+      --shadow: 0 24px 70px rgba(20, 39, 47, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(30, 136, 124, 0.12), transparent 28rem),
+        radial-gradient(circle at 92% 22%, rgba(219, 107, 80, 0.10), transparent 24rem),
+        linear-gradient(180deg, #f5f1e8 0, #f8f6f0 34rem, #efece4 100%);
+      font-family: "STHeiti", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--teal); text-underline-offset: 0.18em; }
+    a:hover { color: #116d64; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(219, 107, 80, 0.48);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 8px 12px;
+      color: white;
+      background: var(--navy);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .reading-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 90;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal));
+      box-shadow: 0 1px 8px rgba(219, 107, 80, 0.35);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      padding: 78px clamp(24px, 7vw, 110px) 72px;
+      color: #f8f5eb;
+      background:
+        linear-gradient(112deg, rgba(9, 28, 41, 0.98), rgba(16, 42, 58, 0.94)),
+        var(--navy-deep);
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.22;
+      background-image: radial-gradient(rgba(255,255,255,0.42) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, black, transparent 76%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -7rem;
+      bottom: -13rem;
+      z-index: -1;
+      width: 36rem;
+      height: 36rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 4.5rem rgba(30, 136, 124, 0.08),
+        0 0 0 9rem rgba(197, 150, 61, 0.05);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+      color: #b7ddd6;
+      font-family: Georgia, "STSong", serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 42px; height: 2px; background: var(--coral); }
+    .hero h1 {
+      max-width: 950px;
+      margin: 0;
+      font-family: Georgia, "STSong", serif;
+      font-size: clamp(46px, 7vw, 92px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+    .hero h1 span { color: #75c7b8; }
+    .hero-lede {
+      max-width: 760px;
+      margin: 34px 0 0;
+      color: rgba(248, 245, 235, 0.76);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.65;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 42px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.82);
+      background: rgba(255,255,255,0.06);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .chip.decision { border-color: rgba(117,199,184,0.55); color: #bfe8e0; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 880px);
+      justify-content: center;
+      gap: clamp(32px, 5vw, 72px);
+      padding: 54px 28px 90px;
+    }
+    .sidebar { min-width: 0; }
+    .sidebar-inner {
+      position: sticky;
+      top: 30px;
+      max-height: calc(100vh - 60px);
+      overflow: auto;
+      padding: 22px 18px;
+      border: 1px solid rgba(20, 39, 47, 0.10);
+      border-radius: var(--radius);
+      background: rgba(251, 250, 246, 0.76);
+      box-shadow: 0 10px 40px rgba(20,39,47,0.06);
+      backdrop-filter: blur(14px);
+    }
+    .sidebar-label {
+      margin: 0 0 14px;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .toc-list { margin: 0; padding: 0; list-style: none; }
+    .toc-list li { margin: 1px 0; }
+    .toc-list li.depth-3 { padding-left: 14px; }
+    .toc-list a {
+      display: block;
+      padding: 6px 9px;
+      border-left: 2px solid transparent;
+      color: #607174;
+      font-size: 12px;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    .toc-list .depth-3 a { font-size: 11px; }
+    .toc-list a:hover, .toc-list a.active {
+      border-left-color: var(--teal);
+      color: var(--navy);
+      background: rgba(30, 136, 124, 0.07);
+    }
+    .sidebar-note {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      color: #eaf5f1;
+      background: var(--navy);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .print-button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: var(--coral);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .print-button:hover { background: #c95b42; }
+
+    main { min-width: 0; }
+    .mobile-toc { display: none; }
+    article {
+      padding: clamp(32px, 6vw, 72px);
+      border: 1px solid rgba(20, 39, 47, 0.09);
+      border-radius: 24px;
+      background: rgba(251, 250, 246, 0.94);
+      box-shadow: var(--shadow);
+      animation: document-in 650ms ease-out both;
+    }
+    article > :first-child { margin-top: 0; }
+    article h2, article h3 { scroll-margin-top: 28px; }
+    article h2 {
+      margin: 4.2rem 0 1.4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+      color: var(--navy);
+      font-family: Georgia, "STSong", serif;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+    article h3 {
+      margin: 2.5rem 0 0.8rem;
+      color: #9b6d1d;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    article p, article li { font-size: 15px; }
+    article p { margin: 0.85rem 0; }
+    article ul, article ol { padding-left: 1.4rem; }
+    article li { margin: 0.4rem 0; }
+    article strong { color: #0e4d49; }
+    article blockquote {
+      position: relative;
+      margin: 1.8rem 0;
+      padding: 22px 26px 22px 30px;
+      border: 0;
+      border-left: 5px solid var(--coral);
+      border-radius: 0 14px 14px 0;
+      color: var(--navy);
+      background: linear-gradient(100deg, rgba(219,107,80,0.10), rgba(197,150,61,0.08));
+      font-family: Georgia, "STSong", serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    article blockquote p { margin: 0; font-size: inherit; }
+    article code {
+      padding: 0.12em 0.34em;
+      border-radius: 5px;
+      color: #9d3f2c;
+      background: rgba(219,107,80,0.09);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+    article pre {
+      overflow-x: auto;
+      padding: 20px;
+      border-radius: 12px;
+      color: #e8f2ef;
+      background: var(--navy-deep);
+    }
+    article pre code { padding: 0; color: inherit; background: transparent; }
+
+    article table {
+      display: table;
+      width: 100%;
+      margin: 1.5rem 0 2rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid #d7d7d0;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    article th, article td {
+      padding: 11px 12px;
+      border-right: 1px solid #e2e0d8;
+      border-bottom: 1px solid #e2e0d8;
+      text-align: left;
+      vertical-align: top;
+    }
+    article th:last-child, article td:last-child { border-right: 0; }
+    article tr:last-child td { border-bottom: 0; }
+    article thead th {
+      color: #eef7f4;
+      background: var(--navy);
+      font-weight: 700;
+    }
+    article tbody tr:nth-child(even) { background: rgba(30,136,124,0.035); }
+    article tbody tr:hover { background: rgba(197,150,61,0.08); }
+
+    .architecture-figure {
+      margin: 2.4rem -12px 2.8rem;
+      padding: 24px 18px 16px;
+      border: 1px solid #d4d9d5;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #ffffff, #f1f5f2);
+      box-shadow: 0 16px 46px rgba(20,39,47,0.08);
+    }
+    .architecture-svg { display: block; width: 100%; height: auto; }
+    .architecture-figure figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .document-footer {
+      margin-top: 28px;
+      padding: 20px 4px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @keyframes document-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1020px) {
+      .layout { display: block; max-width: 920px; margin: 0 auto; padding-top: 30px; }
+      .sidebar { display: none; }
+      .mobile-toc {
+        display: block;
+        margin: 0 0 18px;
+        border: 1px solid rgba(20,39,47,0.12);
+        border-radius: 14px;
+        background: rgba(251,250,246,0.88);
+      }
+      .mobile-toc summary {
+        padding: 14px 16px;
+        color: var(--navy);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-toc .toc-list { max-height: 60vh; overflow: auto; padding: 0 12px 14px; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { min-height: auto; padding: 56px 20px 50px; }
+      .hero h1 { font-size: clamp(40px, 12vw, 58px); }
+      .hero-lede { font-size: 16px; }
+      .hero-meta { margin-top: 28px; }
+      .layout { padding: 20px 0 56px; }
+      .mobile-toc { margin-inline: 14px; }
+      article {
+        padding: 30px 18px 46px;
+        border-right: 0;
+        border-left: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      article h2 { margin-top: 3.5rem; font-size: 28px; }
+      article h3 { font-size: 18px; }
+      article p, article li { font-size: 14px; }
+      article blockquote { padding: 18px 18px 18px 22px; font-size: 16px; }
+      article table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: normal;
+      }
+      article th, article td { min-width: 145px; }
+      .architecture-figure { margin-inline: 0; padding: 12px 8px; overflow-x: auto; }
+      .architecture-svg { min-width: 720px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 16mm 14mm 18mm; }
+      body { background: white; }
+      .reading-progress, .sidebar, .mobile-toc, .skip-link { display: none !important; }
+      .hero { min-height: 0; padding: 24mm 12mm; print-color-adjust: exact; }
+      .hero h1 { font-size: 42pt; }
+      .layout { display: block; padding: 12mm 0 0; }
+      article { padding: 0; border: 0; box-shadow: none; }
+      article h2 { break-after: avoid-page; }
+      article h3, article blockquote, article table, .architecture-figure { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#document">跳到正文</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Economic design / Growth and value accrual</div>
+      <h1>Protocol<br><span>Tokenomics V0.1</span></h1>
+      <p class="hero-lede">以稳定币结算真实价值，以 Protocol Token 捕获增长，以 Revenue Router 和 Growth Vault 奖励下一轮真实贡献。</p>
+      <div class="hero-meta" aria-label="文档信息">
+        <span class="chip decision">Decision · Stablecoin + Stake-to-Benefit + Revenue Buyback</span>
+        <span class="chip">19 个核心章节</span>
+        <span class="chip">10 亿建模供应量</span>
+        <span class="chip">Working Draft · 2026-08-25</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="文档目录">
+      <div class="sidebar-inner">
+        <p class="sidebar-label">Contents</p>
+        <nav><ol class="toc-list" id="desktop-toc"></ol></nav>
+        <div class="sidebar-note">核心机制：Revenue Router → Buyback → 70% Growth Vault + 30% Burn。</div>
+        <button class="print-button" type="button" onclick="window.print()">打印 / 保存为 PDF</button>
+      </div>
+    </aside>
+
+    <main id="document">
+      <details class="mobile-toc">
+        <summary>查看目录</summary>
+        <nav aria-label="移动端目录"><ol class="toc-list" id="mobile-toc-list"></ol></nav>
+      </details>
+      <article><h2>0. 执行摘要</h2>
+<p>本方案为开放 Social Trading Network 设计一套以真实业务增长为基础的 Tokenomics。Token 不作为订阅、Campaign 或交易的强制支付货币，也不以固定 APR 或被动分红为核心，而是通过以下闭环捕获价值：</p>
+<p><code>优质供给与第三方接入 -&gt; 用户订阅和交易 -&gt; Reference App/Provider 产生净收入 -&gt; 部分收入进入 Protocol Revenue Router -&gt; 市场 Buyback -&gt; 70% 进入 Growth Vault、30% Burn -&gt; 奖励下一轮真实增长</code></p>
+<p>已经确认的核心原则：</p>
+<ol>
+<li><strong>Stablecoin Settlement</strong>：Creator、Community、Project、Launchpad 和 Provider 的真实收入主要以稳定币结算。</li>
+<li><strong>Growth &amp; Value Accrual</strong>：Protocol Token 的第一性定位是平台增长与收入捕获，不是单纯节点安全资产。</li>
+<li><strong>Stake-to-Benefit</strong>：锁仓获得费率、额度、产品能力和奖励上限，不向无贡献的被动 Staker 承诺固定收益。</li>
+<li><strong>Revenue-funded Buyback</strong>：只有净收入和风险准备金满足条件后才执行 Buyback，不使用融资资金伪装协议收入。</li>
+<li><strong>70/30 Buyback Split</strong>：Buyback 获得的 Token 中，70% 进入 Growth Vault，30% Burn；该比例不是平台全部收入的分配。</li>
+<li><strong>Contribution-based Epoch</strong>：按四周 Epoch 奖励 Creator、Community、用户、第三方 App、Launchpad 和 Verifier，不奖励原始交易量或发帖数量。</li>
+<li><strong>Progressive Tokenization</strong>：TGE 前先运行 3–6 个月 Shadow Tokenomics，以不可转让 Points 模拟奖励、锁仓和 Revenue Router。</li>
+<li><strong>Asset Separation</strong>：Protocol Token 不为 Community Coin 提供价格担保或统一抵押，Community 风险不传导至 Protocol Treasury。</li>
+</ol>
+<p>本文件中的 Take Rate、供应量、解锁和奖励比例均为 <strong>V0.1 建模参数</strong>，需要通过财务模型、用户实验、反女巫测试和法律意见后才能确定。</p>
+<h2>1. 设计目标与非目标</h2>
+<h3>1.1 设计目标</h3>
+<ul>
+<li>把 Token Demand 与用户、Creator、Community、Project、Launchpad 和第三方 App 的真实业务需求连接；</li>
+<li>让协议收入形成透明、可审计的 Token 购买需求；</li>
+<li>用 Growth Vault 把真实收入重新投入能够产生下一轮增长的参与者；</li>
+<li>逐步用 Revenue-funded Reward 替代初始 Token Emission；</li>
+<li>为 Reference App 之外的客户端、Bot、Wallet 和 Provider 提供采用激励；</li>
+<li>在不出售可信度的前提下，为 Stake 提供可量化的商业权益；</li>
+<li>控制刷量、女巫、交易挖矿、Creator 垃圾内容和内部人解锁风险。</li>
+</ul>
+<h3>1.2 非目标</h3>
+<ul>
+<li>不把 Token 设计成所有支付必须使用的 Gas Token；</li>
+<li>不向普通持币者承诺固定 APR、稳定币分红或保证回购价格；</li>
+<li>不让 Stake 影响 P&amp;L、风险评级、身份认证或自然内容可信度；</li>
+<li>不用交易量、发帖数、钱包数或 Community 发币数直接计算奖励；</li>
+<li>不让 Protocol Treasury 为 Community Coin、Project Token 或 Launchpad 资产兜底；</li>
+<li>不假设开放协议可以强制所有第三方客户端缴纳交易税。</li>
+</ul>
+<h2>2. 三资产经济架构</h2>
+<table>
+<thead>
+<tr>
+<th>资产</th>
+<th>核心职责</th>
+<th>典型场景</th>
+<th>不承担的职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>稳定币</td>
+<td>价值结算</td>
+<td>订阅、付费内容、Campaign、交易分成、Provider 服务、Creator 收入</td>
+<td>治理、声誉、长期生态激励</td>
+</tr>
+<tr>
+<td>Protocol Token</td>
+<td>增长、收入捕获、锁仓权益、治理和经济责任</td>
+<td>Fee Discount、Growth Reward、Provider Bond、Challenge、API Capacity</td>
+<td>Creator 的主要工资、项目可信度、Community Coin 价格担保</td>
+</tr>
+<tr>
+<td>Points / Community Coin</td>
+<td>局部贡献、会员和社区经济</td>
+<td>等级、Token Gate、社区治理、Bounty、文化资产</td>
+<td>Protocol 治理、协议收入所有权、跨社区统一信用</td>
+</tr>
+</tbody></table>
+<p>三者的关系是：</p>
+<pre><code class="language-text">稳定币支付真实价值
+        ↓
+Protocol Token 协调增长和共享经济权益
+        ↓
+Points / Community Coin 服务局部社区关系
+</code></pre>
+<p>Protocol Token 可以被 Community 锁仓或委托，用于获得基础设施和商业权益；但 Community Coin 下跌、失败或被攻击，不触发 Protocol Treasury 救助。</p>
+<h2>3. Token Utility：不同参与者为什么需要 Token</h2>
+<h3>3.1 Trader / User</h3>
+<ul>
+<li>Reference App 客户端手续费折扣；</li>
+<li>Premium Data、Agent 和 Portfolio/Risk 工具额度；</li>
+<li>Community 会员或专业服务折扣；</li>
+<li>Governance Voting 与 Delegation；</li>
+<li>Growth Campaign 的奖励上限和 Lock Multiplier；</li>
+<li>新产品测试资格。</li>
+</ul>
+<p>不提供普遍性的 Launch 抢跑、优先成交或保证配售权，避免 Token 变成特权交易通行证。</p>
+<h3>3.2 Creator / Trader / Agent</h3>
+<ul>
+<li>更低的订阅、Attribution 和 Settlement Take Rate；</li>
+<li>更多付费 Channel、Strategy 和 Agent/API 配额；</li>
+<li>更快但仍受风险准备金约束的稳定币结算；</li>
+<li>高级受众、归因、收入和留存分析；</li>
+<li>更高的 Growth Reward 上限；</li>
+<li>参与 Protocol Growth Program 和联合 Campaign。</li>
+</ul>
+<p>Token 不能购买更高的可信度评分、自然推荐、P&amp;L 评级或更低的信息披露要求。</p>
+<h3>3.3 Community / Clan</h3>
+<ul>
+<li>会员、订阅和 Community Revenue Share 的费率优惠；</li>
+<li>Relay、Storage、Agent 和数据服务容量；</li>
+<li>Treasury、Governance 和 Attribution 工具；</li>
+<li>Community Launch Proposal 与 Launch Bond；</li>
+<li>Ecosystem Grant Matching；</li>
+<li>Growth Reward 上限。</li>
+</ul>
+<p>成员可以把 Token 委托给 Community，而无需转移所有权。Community Stake 可以体现成员支持，但不提高 Risk Score 或 Launch Readiness。</p>
+<h3>3.4 Project Team</h3>
+<ul>
+<li>Campaign、Bounty 和 Settlement Fee 折扣；</li>
+<li>更高的 Campaign Budget 与 API 配额；</li>
+<li>多 Community Campaign 管理；</li>
+<li>高级受众和活动分析；</li>
+<li>Protocol Partner Program。</li>
+</ul>
+<p>项目方不能通过 Stake 获得 Verified 身份、自然排名、Creator 正面评价或 Community 审核权限。</p>
+<h3>3.5 Launchpad</h3>
+<ul>
+<li>Connector API 和 Market Data 容量；</li>
+<li>更低的 Integrator Settlement Fee；</li>
+<li>Community Launch Request 与 Attribution 能力；</li>
+<li>联合 Growth Campaign；</li>
+<li>更高的合作返佣等级。</li>
+</ul>
+<p>Launchpad 的展示和执行等级仍由费用、可靠性、合约风险、流动性和数据质量决定，Stake 不能单独决定排名。</p>
+<h3>3.6 Third-party App / Bot / Wallet / Provider</h3>
+<ul>
+<li>更高 API Rate Limit 与历史数据额度；</li>
+<li>Attribution、Revenue Settlement 和 Provider Marketplace 优惠；</li>
+<li>联合用户激励和 Protocol Grant；</li>
+<li>Feed、Verifier、Agent 和 Execution 服务折扣；</li>
+<li>Conformance 与 Developer Support。</li>
+</ul>
+<p>这一需求决定 Token 能否从 Reference App 积分升级为真正的网络资产。</p>
+<h2>4. 业务收入与价值捕获边界</h2>
+<h3>4.1 收入来源</h3>
+<table>
+<thead>
+<tr>
+<th>收入来源</th>
+<th>收费对象</th>
+<th align="right">V0.1 建模范围</th>
+<th>收入基础</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subscription / Paid Content</td>
+<td>Creator / Community</td>
+<td align="right">GMV 的 10%–15%</td>
+<td>已完成、扣除退款后的支付</td>
+</tr>
+<tr>
+<td>Project Campaign / Bounty</td>
+<td>Project Team</td>
+<td align="right">Budget 的 5%–10%</td>
+<td>已结算 Campaign Budget</td>
+</tr>
+<tr>
+<td>Attribution / Settlement</td>
+<td>收入接收方或 App</td>
+<td align="right">Payout 的 1%–3%</td>
+<td>实际完成的 Creator/Community 结算</td>
+</tr>
+<tr>
+<td>Trading / Integrator</td>
+<td>用户交易或合作 Venue</td>
+<td align="right">按 Provider 合同</td>
+<td>Reference App 实际获得的净收入</td>
+</tr>
+<tr>
+<td>Launchpad Integration</td>
+<td>Launchpad / 路由合作方</td>
+<td align="right">按 Partner Agreement</td>
+<td>实际收到的 Integrator Revenue</td>
+</tr>
+<tr>
+<td>Data / API / Agent / Verifier</td>
+<td>App、Bot、专业用户</td>
+<td align="right">订阅或按量</td>
+<td>已确认收入，扣除 SLA Credit</td>
+</tr>
+<tr>
+<td>Provider Marketplace</td>
+<td>第三方 Provider</td>
+<td align="right">GMV 的 5%–15%</td>
+<td>实际完成的 Provider 服务</td>
+</tr>
+</tbody></table>
+<p>所有比例是建模区间，不代表最终用户定价。</p>
+<h3>4.2 净收入定义</h3>
+<pre><code class="language-text">Gross User / Partner Payment
+- Creator / Community / Referrer Share
+- Venue / Router / Launchpad Cost
+- Gas / Execution Subsidy
+- Refund / Fraud / Chargeback
+- Tax and mandatory pass-through cost
+= Net Platform Revenue
+</code></pre>
+<p>Token Revenue Capture 必须基于可审计的 <code>Net Platform Revenue</code>，不能基于交易额、Token FDV、Gross Payment 或尚未实现的浮盈。</p>
+<h3>4.3 Company Revenue 与 Protocol Revenue 分离</h3>
+<p><strong>Company Revenue</strong> 支持团队、产品、市场、法律、客服和基础设施。<strong>Protocol Revenue Router</strong> 接收：</p>
+<ul>
+<li>Reference App 根据公开政策贡献的部分净收入；</li>
+<li>Attribution、Settlement 和 Provider Marketplace Fee；</li>
+<li>Launchpad Integrator Revenue 的协议部分；</li>
+<li>Premium Shared Infrastructure 收入；</li>
+<li>第三方自愿采用协议服务产生的费用。</li>
+</ul>
+<p>Token Holder 不自动拥有公司全部收入。只有进入 Revenue Router 的收入，才执行公开的 Tokenomics Policy。</p>
+<h3>4.4 Reference App 贡献比例</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">进入 Revenue Router 的净收入比例</th>
+<th>进入条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冷启动</td>
+<td align="right">5%</td>
+<td>业务尚未稳定，优先验证收入和毛利</td>
+</tr>
+<tr>
+<td>增长</td>
+<td align="right">15%</td>
+<td>连续多个结算周期贡献毛利为正</td>
+</tr>
+<tr>
+<td>成熟</td>
+<td align="right">25%</td>
+<td>收入可覆盖运营、风险准备金和核心增长投入</td>
+</tr>
+</tbody></table>
+<p>阶段变化应由可审计指标触发，而不是依据 Token Price 或临时治理情绪。</p>
+<h2>5. Protocol Revenue Router</h2>
+<h3>5.1 分阶段分配</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">基础设施与运营</th>
+<th align="right">Ecosystem Growth</th>
+<th align="right">Insurance / Risk Reserve</th>
+<th align="right">Buyback Budget</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冷启动</td>
+<td align="right">50%</td>
+<td align="right">30%</td>
+<td align="right">15%</td>
+<td align="right">5%</td>
+</tr>
+<tr>
+<td>增长</td>
+<td align="right">40%</td>
+<td align="right">25%</td>
+<td align="right">15%</td>
+<td align="right">20%</td>
+</tr>
+<tr>
+<td>成熟</td>
+<td align="right">30%</td>
+<td align="right">25%</td>
+<td align="right">15%</td>
+<td align="right">30%</td>
+</tr>
+</tbody></table>
+<p>这些比例作用于 Revenue Router，而不是 Reference App 全部收入。</p>
+<h3>5.2 Buyback 前置条件</h3>
+<p>只有同时满足以下条件才执行 Buyback：</p>
+<ul>
+<li>对应周期的 Protocol Net Revenue 为正；</li>
+<li>Creator、Community、Provider 和税费等应付款已经充分计提；</li>
+<li>Risk Reserve 达到治理设定的最低覆盖要求；</li>
+<li>没有未解决的大额 Fraud、Settlement 或 Security Liability；</li>
+<li>Buyback 不超过该周期可用自由现金流上限；</li>
+<li>使用公开钱包、执行区间和结算报告，避免内幕交易和价格操纵。</li>
+</ul>
+<p>Buyback 不使用融资资金，不承诺最低价格，不在营销中描述为保证升值。</p>
+<h3>5.3 Buyback Token 的 70/30 分配</h3>
+<pre><code class="language-text">Buyback Budget
+      ↓ 市场购买
+Purchased Protocol Token
+      ├── 70% Growth Vault
+      └── 30% Burn
+</code></pre>
+<ul>
+<li><strong>70% Growth Vault</strong>：按 Epoch 奖励真实贡献，逐步替代初始 Emission；</li>
+<li><strong>30% Burn</strong>：降低总供应量，但不作为 Token Demand 的唯一叙事。</li>
+</ul>
+<h3>5.4 示例</h3>
+<p>假设增长阶段某季度：</p>
+<pre><code class="language-text">Reference App Net Revenue          = 1,000,000 USDC
+进入 Revenue Router（15%）          =   150,000 USDC
+Buyback Budget（Router 的 20%）     =    30,000 USDC
+进入 Growth Vault 的 Token 市值（70%）=   21,000 USDC
+Burn 的 Token 市值（30%）           =     9,000 USDC
+</code></pre>
+<p>实际 Token 数量按公开执行期间的成交价格或 VWAP 计算。该示例不构成收入、价格或回报预测。</p>
+<h2>6. Stake-to-Benefit</h2>
+<h3>6.1 锁仓等级</h3>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th align="right">最短锁仓时间</th>
+<th align="right">Growth Multiplier</th>
+<th align="right">建议 Fee Discount 上限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flex</td>
+<td align="right">30 天</td>
+<td align="right">1.00×</td>
+<td align="right">2%</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td align="right">90 天</td>
+<td align="right">1.25×</td>
+<td align="right">5%</td>
+</tr>
+<tr>
+<td>Partner</td>
+<td align="right">180 天</td>
+<td align="right">1.50×</td>
+<td align="right">8%</td>
+</tr>
+<tr>
+<td>Core</td>
+<td align="right">365 天</td>
+<td align="right">2.00×</td>
+<td align="right">12%</td>
+</tr>
+</tbody></table>
+<p>锁仓不产生固定 APR。Multiplier 只提高奖励权重或上限，参与者仍必须产生有效贡献。</p>
+<h3>6.2 Stake Amount 的确定</h3>
+<p>不建议用永久固定的 Token 数量定义等级，因为 Token Price 波动会使门槛失真。可以采用：</p>
+<pre><code class="language-text">Required Effective Stake
+= max（角色最低门槛，过去 90 天可验证收入或服务费用 × Stake Factor）
+</code></pre>
+<p>使用 30 日或 90 日 TWAP 折算，按季度调整门槛。单一主体的 Lock Multiplier 受其真实贡献上限约束，防止无业务巨鲸通过大量锁仓占领奖励。</p>
+<h3>6.3 Fee Discount Guardrail</h3>
+<ul>
+<li>Discount 不能让平台单笔贡献毛利变为负数；</li>
+<li>不能同时叠加多个优惠突破总折扣上限；</li>
+<li>不适用于第三方 Venue、Gas、Tax 等不可控成本；</li>
+<li>Project、Creator 和 Launchpad 的 Stake 不影响风险、认证或自然排名；</li>
+<li>提前解锁可以失去未结算 Growth Reward，但不随意没收本金。</li>
+</ul>
+<h2>7. Growth Vault 与 Epoch Reward</h2>
+<h3>7.1 四周 Epoch Pool</h3>
+<table>
+<thead>
+<tr>
+<th>Pool</th>
+<th align="right">Growth Reward 占比</th>
+<th>主要贡献</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Creator / Agent</td>
+<td align="right">25%</td>
+<td>订阅、续费、有效归因、质量和披露</td>
+</tr>
+<tr>
+<td>Community / Clan</td>
+<td align="right">20%</td>
+<td>真实活跃、留存、收入、治理和策展</td>
+</tr>
+<tr>
+<td>User Growth</td>
+<td align="right">15%</td>
+<td>有效邀请、复盘、举报、Challenge 和跨客户端使用</td>
+</tr>
+<tr>
+<td>Third-party App / Developer</td>
+<td align="right">20%</td>
+<td>外部用户、收入、实现、SDK 和开源基础设施</td>
+</tr>
+<tr>
+<td>Project / Launchpad Partner</td>
+<td align="right">10%</td>
+<td>Campaign Budget、可靠接入和有效分发</td>
+</tr>
+<tr>
+<td>Verifier / Security</td>
+<td align="right">10%</td>
+<td>Attestation、Challenge、可用性和安全贡献</td>
+</tr>
+</tbody></table>
+<p>不同 Pool 独立计算，避免大型 Launchpad 或项目方用交易量压倒开发者、Community 和独立 Creator。</p>
+<h3>7.2 奖励公式</h3>
+<p>对可收入化贡献：</p>
+<pre><code class="language-text">Base Contribution = sqrt（Verified Net Revenue）
+</code></pre>
+<p>对开源、安全、治理等非收入贡献，由公开任务和验证结果形成 Normalized Contribution Points。最终权重：</p>
+<pre><code class="language-text">Final Weight
+= Base Contribution
+× Retention Factor
+× Quality Factor
+× Decentralization Factor
+× Lock Multiplier
+- Dispute / Fraud Penalty
+</code></pre>
+<p>建议的 V0.1 参数范围：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">建议范围</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retention Factor</td>
+<td align="right">0.50–1.50</td>
+<td>用户或收入持续性</td>
+</tr>
+<tr>
+<td>Quality Factor</td>
+<td align="right">0–1.25</td>
+<td>披露、风险调整结果、争议和履约</td>
+</tr>
+<tr>
+<td>Decentralization Factor</td>
+<td align="right">1.00–1.30</td>
+<td>第三方客户端、独立 Provider 和跨 Relay 贡献</td>
+</tr>
+<tr>
+<td>Lock Multiplier</td>
+<td align="right">1.00–2.00</td>
+<td>只放大真实贡献，不创造贡献</td>
+</tr>
+<tr>
+<td>单身份 Epoch 上限</td>
+<td align="right">Pool 的 5%</td>
+<td>控制头部集中</td>
+</tr>
+<tr>
+<td>关联主体 Epoch 上限</td>
+<td align="right">Pool 的 10%</td>
+<td>聚类钱包、Project、Community 和 Provider</td>
+</tr>
+</tbody></table>
+<h3>7.3 奖励状态</h3>
+<p><code>Estimated -&gt; Pending -&gt; Challenge Window -&gt; Claimable -&gt; Vested</code></p>
+<ul>
+<li>Creator/Community 一般奖励可采用 30–90 天 Vesting；</li>
+<li>Launch、Campaign、Verifier 和高风险交易归因采用更长 Challenge Window；</li>
+<li>Fraud、Wash Trading、关联钱包和错误 Receipt 通过 Correction 调整；</li>
+<li>未使用 Pool 返回 Growth Vault 或 Treasury，不临时分给其他 Pool。</li>
+</ul>
+<h3>7.4 不奖励的行为</h3>
+<ul>
+<li>原始交易量、高换手和杠杆；</li>
+<li>发帖、点赞和新建钱包数量；</li>
+<li>Community 发币数量；</li>
+<li>Token 短期涨幅；</li>
+<li>Project 广告预算本身；</li>
+<li>单纯锁仓时间；</li>
+<li>尚未结算或存在争议的收入。</li>
+</ul>
+<h2>8. Token Supply 与初始分配</h2>
+<p>以固定总量 <code>1,000,000,000</code> 作为 V0.1 建模单位：</p>
+<table>
+<thead>
+<tr>
+<th>分配方向</th>
+<th align="right">比例</th>
+<th align="right">Token 数量</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Growth Emissions</td>
+<td align="right">32%</td>
+<td align="right">320,000,000</td>
+<td>Creator、Community、用户和业务增长</td>
+</tr>
+<tr>
+<td>Developer &amp; Partner Ecosystem</td>
+<td align="right">10%</td>
+<td align="right">100,000,000</td>
+<td>App、Agent、Launchpad、SDK 和 Verifier</td>
+</tr>
+<tr>
+<td>Retroactive Community</td>
+<td align="right">8%</td>
+<td align="right">80,000,000</td>
+<td>TGE 前真实贡献者</td>
+</tr>
+<tr>
+<td>Protocol Treasury</td>
+<td align="right">15%</td>
+<td align="right">150,000,000</td>
+<td>公共基础设施、风险准备金和长期生态</td>
+</tr>
+<tr>
+<td>Team</td>
+<td align="right">15%</td>
+<td align="right">150,000,000</td>
+<td>核心团队长期激励</td>
+</tr>
+<tr>
+<td>Investors</td>
+<td align="right">15%</td>
+<td align="right">150,000,000</td>
+<td>资金与战略资源</td>
+</tr>
+<tr>
+<td>Initial Liquidity</td>
+<td align="right">5%</td>
+<td align="right">50,000,000</td>
+<td>初始流动性和做市</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td align="right"><strong>100%</strong></td>
+<td align="right"><strong>1,000,000,000</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>总体结构：Community/Ecosystem 50%，Treasury 15%，Team + Investors 30%，Liquidity 5%。Team 与 Investors 合计不建议超过 30%–35%。</p>
+<h2>9. TGE 与解锁草案</h2>
+<h3>9.1 初始流通量</h3>
+<p>建议 TGE 初始流通量为 10%：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th align="right">TGE 流通</th>
+<th align="right">总供应占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retroactive Community</td>
+<td align="right">30,000,000</td>
+<td align="right">3%</td>
+</tr>
+<tr>
+<td>Growth Campaign</td>
+<td align="right">20,000,000</td>
+<td align="right">2%</td>
+</tr>
+<tr>
+<td>Developer / Partner</td>
+<td align="right">10,000,000</td>
+<td align="right">1%</td>
+</tr>
+<tr>
+<td>Initial Liquidity</td>
+<td align="right">40,000,000</td>
+<td align="right">4%</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td align="right"><strong>100,000,000</strong></td>
+<td align="right"><strong>10%</strong></td>
+</tr>
+</tbody></table>
+<p>不建议把初始流通压到 3% 以下制造高 FDV，也不建议在产品尚未形成真实收入时释放过多 Growth Token。</p>
+<h3>9.2 十年最大解锁路径</h3>
+<p>下表是各池最大可解锁量，不等于实际进入市场的数量；Treasury 未支出 Token 和锁仓 Token 不计入有效流通，Burn 会降低最终总供应量。</p>
+<table>
+<thead>
+<tr>
+<th>周期</th>
+<th align="right">Growth</th>
+<th align="right">Developer</th>
+<th align="right">Retro</th>
+<th align="right">Treasury</th>
+<th align="right">Team</th>
+<th align="right">Investors</th>
+<th align="right">Liquidity</th>
+<th align="right">当期新增</th>
+<th align="right">累计最大解锁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TGE</td>
+<td align="right">20M</td>
+<td align="right">10M</td>
+<td align="right">30M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">40M</td>
+<td align="right">100M</td>
+<td align="right">100M</td>
+</tr>
+<tr>
+<td>月 1–12</td>
+<td align="right">50M</td>
+<td align="right">15M</td>
+<td align="right">50M</td>
+<td align="right">10M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">10M</td>
+<td align="right">135M</td>
+<td align="right">235M</td>
+</tr>
+<tr>
+<td>月 13–24</td>
+<td align="right">46M</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">15M</td>
+<td align="right">50M</td>
+<td align="right">50M</td>
+<td align="right">0</td>
+<td align="right">176M</td>
+<td align="right">411M</td>
+</tr>
+<tr>
+<td>月 25–36</td>
+<td align="right">42M</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">15M</td>
+<td align="right">50M</td>
+<td align="right">50M</td>
+<td align="right">0</td>
+<td align="right">172M</td>
+<td align="right">583M</td>
+</tr>
+<tr>
+<td>月 37–48</td>
+<td align="right">38M</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">15M</td>
+<td align="right">50M</td>
+<td align="right">50M</td>
+<td align="right">0</td>
+<td align="right">168M</td>
+<td align="right">751M</td>
+</tr>
+<tr>
+<td>第 5 年</td>
+<td align="right">35M</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">65M</td>
+<td align="right">816M</td>
+</tr>
+<tr>
+<td>第 6 年</td>
+<td align="right">32M</td>
+<td align="right">15M</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">63M</td>
+<td align="right">879M</td>
+</tr>
+<tr>
+<td>第 7 年</td>
+<td align="right">29M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">45M</td>
+<td align="right">924M</td>
+</tr>
+<tr>
+<td>第 8 年</td>
+<td align="right">28M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">44M</td>
+<td align="right">968M</td>
+</tr>
+<tr>
+<td>第 9 年</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">984M</td>
+</tr>
+<tr>
+<td>第 10 年</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">16M</td>
+<td align="right">1,000M</td>
+</tr>
+</tbody></table>
+<h3>9.3 Vesting 原则</h3>
+<ul>
+<li>Team：4 年，1 年 Cliff，之后按月线性；</li>
+<li>Investors：3–4 年，至少 1 年 Cliff，之后按月线性；</li>
+<li>Growth Emissions：8 年递减，未使用额度不自动进入流通；</li>
+<li>Developer/Partner：6 年，按交付、采用和收入里程碑释放；</li>
+<li>Retroactive：TGE 释放部分，其余 12 个月线性；</li>
+<li>Treasury：10 年最大预算，实际支出受治理、年度预算和 Timelock 控制；</li>
+<li>Liquidity：公开钱包、做市协议、期限和撤出条件。</li>
+</ul>
+<h2>10. Emission 向 Revenue-funded Reward 迁移</h2>
+<p>Growth Reward 由两部分组成：</p>
+<pre><code class="language-text">Total Growth Reward
+= Base Emission
++ Revenue-funded Buyback Token
+</code></pre>
+<p>健康方向是：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">Base Emission</th>
+<th align="right">Revenue-funded Reward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 年目标</td>
+<td align="right">约 80%</td>
+<td align="right">约 20%</td>
+</tr>
+<tr>
+<td>第 3 年目标</td>
+<td align="right">约 50%</td>
+<td align="right">约 50%</td>
+</tr>
+<tr>
+<td>第 5 年目标</td>
+<td align="right">约 20%</td>
+<td align="right">约 80%</td>
+</tr>
+</tbody></table>
+<p>这不是硬性承诺，而是 Tokenomics 健康指标。如果长期奖励仍主要来自新 Token Emission，说明网络尚未形成真实收入闭环，应缩减奖励而不是继续通胀。</p>
+<h2>11. Community Launch 与 Protocol Token</h2>
+<p>Community 达到 Launch Readiness 后，可以：</p>
+<ul>
+<li>锁仓 Protocol Token；</li>
+<li>提交可退还的 Launch Bond；</li>
+<li>完成用途、分配、Vesting、LP 和权限公示；</li>
+<li>经 Community Vote 与冷静期后选择 Launch Provider；</li>
+<li>在持续披露和 Challenge Window 后逐步解锁 Bond。</li>
+</ul>
+<p>Launch Bond 表示 Community 愿意承担披露和治理责任，不表示资产不会下跌或失败。以下情况可进入 Challenge：隐藏增发、错误合约声明、未披露团队钱包、虚假 LP、限制卖出或挪用 Treasury。</p>
+<p>Protocol Token Stake 不提高 Community Coin 的 Risk Score，也不允许 Protocol Treasury 为 Community Asset 提供隐性保底。</p>
+<h2>12. 治理与资金边界</h2>
+<h3>12.1 Token Governance 适合决定</h3>
+<ul>
+<li>Protocol Treasury 年度预算；</li>
+<li>Growth Pool 和 Provider Grant；</li>
+<li>Revenue Router 的参数区间；</li>
+<li>Buyback 前置条件和执行透明度；</li>
+<li>Stake、Challenge 和 Proposal Bond；</li>
+<li>公共 Relay、Verifier、SDK 和安全预算；</li>
+<li>委员会成员的选举与罢免。</li>
+</ul>
+<h3>12.2 Token Governance 不应决定</h3>
+<ul>
+<li>某条交易观点是否正确；</li>
+<li>某个 Project 是否值得投资；</li>
+<li>Creator 的 P&amp;L 计算结果；</li>
+<li>哪个付费客户获得更高可信度；</li>
+<li>所有客户端必须展示什么；</li>
+<li>通过简单多数随意没收用户或 Provider 本金。</li>
+</ul>
+<h3>12.3 V0.1 治理路径</h3>
+<ol>
+<li>初期由公开多签执行 Revenue Router、Growth Vault 和 Treasury；</li>
+<li>所有转账、Buyback、Burn 和 Epoch Report 提供公开 Dashboard；</li>
+<li>参数变更设置 Timelock 与紧急暂停边界；</li>
+<li>Treasury 和经济参数逐步交给 Token Governance；</li>
+<li>协议技术规范仍采用公开提案、测试实现和多客户端共识，避免纯 Token Whale 决定技术事实。</li>
+</ol>
+<h2>13. Shadow Tokenomics</h2>
+<p>TGE 前运行 3–6 个月不可转让的 Protocol Points：</p>
+<ul>
+<li>模拟每个 Epoch 的六类 Pool；</li>
+<li>模拟 Creator、Community、App、Launchpad 和 Verifier 奖励；</li>
+<li>模拟 30/90/180/365 天锁仓；</li>
+<li>模拟 Reference App 贡献和 Revenue Router；</li>
+<li>公布“如果已经 TGE，本期将如何分配”的 Shadow Report；</li>
+<li>Points 不转让、不交易、不承诺固定兑换比例；</li>
+<li>异常、女巫和关联主体可以在最终分配前剔除。</li>
+</ul>
+<p>未来 Token Allocation 可以参考：</p>
+<pre><code class="language-text">Historical Points
+× Identity Confidence
+× Contribution Quality
+× Anti-Sybil Factor
+× Sustained Activity
+</code></pre>
+<p>需要重点观察：</p>
+<ul>
+<li>前 1% 地址获得的奖励比例；</li>
+<li>关联钱包和 Project/Community 聚类；</li>
+<li>交易量是否被激励扭曲；</li>
+<li>Creator 是否提高风险或生产垃圾内容；</li>
+<li>Fee Discount 是否侵蚀贡献毛利；</li>
+<li>第三方 App 是否获得足够激励；</li>
+<li>Reward 是否带来 30/90 天留存；</li>
+<li>模拟 Buyback 是否确实来自可持续收入。</li>
+</ul>
+<h2>14. 情景建模示例</h2>
+<p>以下仅用于验证机制敏感度，不是经营或 Token Price 预测：</p>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th align="right">年度 Net App Revenue</th>
+<th align="right">进入 Router</th>
+<th align="right">Router Buyback 比例</th>
+<th align="right">年度 Buyback Budget</th>
+<th align="right">Growth Vault 价值</th>
+<th align="right">Burn 价值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冷启动</td>
+<td align="right">1.2M USDC</td>
+<td align="right">5%</td>
+<td align="right">5%</td>
+<td align="right">3,000 USDC</td>
+<td align="right">2,100 USDC</td>
+<td align="right">900 USDC</td>
+</tr>
+<tr>
+<td>增长</td>
+<td align="right">6M USDC</td>
+<td align="right">15%</td>
+<td align="right">20%</td>
+<td align="right">180,000 USDC</td>
+<td align="right">126,000 USDC</td>
+<td align="right">54,000 USDC</td>
+</tr>
+<tr>
+<td>成熟</td>
+<td align="right">24M USDC</td>
+<td align="right">25%</td>
+<td align="right">30%</td>
+<td align="right">1,800,000 USDC</td>
+<td align="right">1,260,000 USDC</td>
+<td align="right">540,000 USDC</td>
+</tr>
+</tbody></table>
+<p>Buyback Token 数量：</p>
+<pre><code class="language-text">Purchased Token = Buyback Budget / Buyback Execution VWAP
+</code></pre>
+<p>模型需要分别压力测试 Token Price 上升、下降、低流动性、收入下降、退款增加和 Risk Reserve 不足时的结果。任何阶段都不应为了维持 Buyback 而牺牲用户应付款或公司偿付能力。</p>
+<h2>15. 主要风险与防护</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>失败路径</th>
+<th>防护机制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>交易挖矿</td>
+<td>奖励交易量 -&gt; 刷量 -&gt; Emission 卖压</td>
+<td>只计算净收入、留存和验证结果；关联钱包聚类</td>
+</tr>
+<tr>
+<td>Creator 挖矿</td>
+<td>发帖越多奖励越多 -&gt; Feed 垃圾化</td>
+<td>奖励续订、质量、披露和低争议，不奖励发帖数</td>
+</tr>
+<tr>
+<td>Project 买排名</td>
+<td>大额 Stake 或 Campaign 购买可信度</td>
+<td>商业权益、Sponsored Placement、Verification 和 Risk Score 分离</td>
+</tr>
+<tr>
+<td>Buyback 透支</td>
+<td>用融资资金或负现金流回购</td>
+<td>只使用 Router 可用净收入，Reserve 与 Liability 前置</td>
+</tr>
+<tr>
+<td>Fee Discount 侵蚀毛利</td>
+<td>多重优惠让单笔业务亏损</td>
+<td>折扣上限、不可控成本排除、贡献毛利检查</td>
+</tr>
+<tr>
+<td>大户控制 Epoch</td>
+<td>收入或 Stake 线性决定奖励</td>
+<td>平方根权重、身份/关联主体上限和独立 Pool</td>
+</tr>
+<tr>
+<td>内部人解锁</td>
+<td>Team/Investor 集中卖压</td>
+<td>1 年 Cliff、长期线性 Vesting、公开钱包和解锁日历</td>
+</tr>
+<tr>
+<td>Community 风险传导</td>
+<td>Community Coin 失败要求 Protocol 兜底</td>
+<td>资产、Treasury 和披露隔离；不提供价格担保</td>
+</tr>
+<tr>
+<td>治理捕获</td>
+<td>Token Whale 控制可信度和技术事实</td>
+<td>治理范围限制、Delegation、Timelock、多客户端共识</td>
+</tr>
+<tr>
+<td>证券化风险</td>
+<td>被动 Staker 获得稳定币收入</td>
+<td>Stake-to-Benefit、Contribution Reward；具体设计接受法律评估</td>
+</tr>
+</tbody></table>
+<p>本方案不是法律、税务或投资意见。Token 发行、Buyback、Burn、Campaign Reward、地域开放和治理权需要针对具体司法辖区进行专项评估。</p>
+<h2>16. 核心指标与 TGE Gate</h2>
+<h3>16.1 商业健康</h3>
+<ul>
+<li>Net Platform Revenue、Contribution Margin 和现金流；</li>
+<li>进入 Revenue Router 的可审计收入；</li>
+<li>Creator/Community 稳定币收入和续订率；</li>
+<li>Buyback Budget 占真实净收入的比例；</li>
+<li>Revenue-funded Reward 占总 Growth Reward 的比例；</li>
+<li>Fee Discount 后的贡献毛利。</li>
+</ul>
+<h3>16.2 Token 健康</h3>
+<ul>
+<li>有效锁仓占流通量比例和平均期限；</li>
+<li>真实业务主体 Stake 占比，而非纯金融钱包占比；</li>
+<li>Growth Reward 的 30/90 天留存；</li>
+<li>前 1%、前 10% 地址奖励集中度；</li>
+<li>Emission、Buyback、Burn 和解锁之间的净供应变化；</li>
+<li>Creator、Community 和 Partner 奖励后的卖压。</li>
+</ul>
+<h3>16.3 网络开放性</h3>
+<ul>
+<li>Reference App 之外的活跃用户、事件和收入比例；</li>
+<li>独立 App、Bot、Wallet、Verifier、Indexer 和 Launchpad 数量；</li>
+<li>第三方产生的 Attribution、Settlement 和 Provider Marketplace 收入；</li>
+<li>外部 Provider 锁仓和 API Capacity 需求。</li>
+</ul>
+<h3>16.4 TGE 前置条件</h3>
+<ul>
+<li>至少有多个独立第三方客户端或 Bot 使用协议；</li>
+<li>存在非第一方 Verifier、Indexer 或 Launchpad Connector；</li>
+<li>Creator 和 Community 已有持续稳定币收入；</li>
+<li>Attribution、Revenue Settlement、Correction 和 Challenge 真实运行；</li>
+<li>连续多个周期 Contribution Margin 为正；</li>
+<li>第一方 App 之外的协议活动达到可验证比例，建议目标 25%–40%；</li>
+<li>Shadow Tokenomics 已运行至少 3–6 个月并完成女巫压力测试；</li>
+<li>Treasury、Revenue Router、Buyback 和解锁钱包具备公开制度；</li>
+<li>Token 法律属性、运营主体和开放地区完成评估。</li>
+</ul>
+<p>如果这些条件尚未满足，继续使用 Points 和稳定币比提前 TGE 更健康。</p>
+<h2>17. 决策日志与待验证参数</h2>
+<h3>17.1 已确认方向</h3>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Token 第一定位为平台增长与收入捕获</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>稳定币作为主要支付和结算资产</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>Stake-to-Benefit，不采用固定被动 APR</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>Reference App 部分净收入进入 Revenue Router</td>
+<td>已确认方向，比例待验证</td>
+</tr>
+<tr>
+<td>Buyback Token 70% Growth Vault、30% Burn</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>四周 Epoch 与贡献型奖励</td>
+<td>已确认方向，公式待验证</td>
+</tr>
+<tr>
+<td>Protocol Token 与 Community Coin 隔离</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>TGE 前运行 Shadow Tokenomics</td>
+<td>已确认</td>
+</tr>
+</tbody></table>
+<h3>17.2 V0.1 建模假设</h3>
+<ul>
+<li>10 亿固定初始供应量；</li>
+<li>10% TGE 初始流通；</li>
+<li>Community/Ecosystem 50%，Team + Investors 30%；</li>
+<li>Reference App Router 贡献比例为 5% / 15% / 25%；</li>
+<li>Router Buyback 比例为 5% / 20% / 30%；</li>
+<li>30/90/180/365 天 Lock Tier；</li>
+<li>六类 Growth Pool 的 25/20/15/20/10/10 分配；</li>
+<li>Team 和 Investor 至少 1 年 Cliff；</li>
+<li>Growth Emission 约 8 年、Treasury 最大预算约 10 年。</li>
+</ul>
+<h3>17.3 尚未决定</h3>
+<ul>
+<li>Token 名称、Symbol、发行链和合约标准；</li>
+<li>精确 Take Rate、Stake Factor 和 Fee Discount；</li>
+<li>Router 阶段转换的财务阈值；</li>
+<li>Risk Reserve 最低覆盖公式；</li>
+<li>Buyback 执行周期、VWAP 区间和合规主体；</li>
+<li>Governance Quorum、Delegation、Timelock 和 Emergency Council；</li>
+<li>Retroactive Distribution 的身份与反女巫标准；</li>
+<li>Market Maker、流动性期限和交易场所；</li>
+<li>最终 TGE 时间、估值和地域范围。</li>
+</ul>
+<h2>18. 最终原则</h2>
+<p>这套 Tokenomics 的核心不是制造一个需要不断补贴的交易积分，而是建立一个从真实收入回流真实贡献的增长系统：</p>
+<blockquote>
+<p><strong>让稳定币支付价值，让 Protocol Token 捕获增长，让 Revenue Router 形成透明购买需求，让 Growth Vault 奖励下一轮贡献。</strong></p>
+</blockquote>
+<p>任何后续参数调整都应通过四个问题检验：</p>
+<ol>
+<li>它是否创造真实用户价值或收入，而不仅是交易量？</li>
+<li>它是否让 Token Demand 来自产品使用，而不仅是收益预期？</li>
+<li>它是否保护用户、Creator 和 Provider 的稳定币应付款？</li>
+<li>如果 Token Price 下跌 80%，产品和协议是否仍然能够运行？</li>
+</ol>
+<p>只有四个答案都成立，Token 才是网络增长的加速器，而不是产品成立的前提。</p>
+</article>
+      <footer class="document-footer">Tokenomics V0.1 Working Draft · 方案日期 2026-08-25 · HTML 生成于 2026/08/25</footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const headings = [...document.querySelectorAll("article h2, article h3")];
+      const used = new Map();
+      const slug = (text) => {
+        const base = text.trim().toLowerCase()
+          .replace(/[\s/]+/g, "-")
+          .replace(/[^\p{Letter}\p{Number}-]/gu, "")
+          .replace(/-+/g, "-") || "section";
+        const count = used.get(base) || 0;
+        used.set(base, count + 1);
+        return count ? base + "-" + (count + 1) : base;
+      };
+
+      const items = headings.map((heading) => {
+        heading.id = heading.id || slug(heading.textContent);
+        return '<li class="depth-' + heading.tagName.slice(1) + '"><a href="#' + heading.id + '">' + heading.textContent + '</a></li>';
+      }).join("");
+      document.getElementById("desktop-toc").innerHTML = items;
+      document.getElementById("mobile-toc-list").innerHTML = items;
+
+      document.querySelectorAll('a[href^="http"]').forEach((link) => {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
+
+      const tocLinks = [...document.querySelectorAll('.toc-list a')];
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
+        tocLinks.forEach((link) => link.classList.remove("active"));
+        document.querySelectorAll('.toc-list a[href="#' + visible.target.id + '"]').forEach((link) => link.classList.add("active"));
+      }, { rootMargin: "-12% 0px -76% 0px" });
+      headings.forEach((heading) => observer.observe(heading));
+
+      const progress = document.getElementById("reading-progress");
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+      };
+      addEventListener("scroll", updateProgress, { passive: true });
+      addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
