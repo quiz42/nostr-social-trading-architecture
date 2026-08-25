@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open Social Trading Network 投资人 Pitch Deck：开放 Nostr 协议、Reference Trading App、Creator 激励与收入驱动 Tokenomics。">
+  <meta name="theme-color" content="#091c29">
+  <meta property="og:title" content="Open Social Trading Network｜Investor Pitch">
+  <meta property="og:description" content="让交易智慧可迁移、业绩可验证、价值可分配。">
+  <title>Open Social Trading Network｜Investor Pitch</title>
+  <style>
+    :root {
+      --ink: #102a3a;
+      --ink-deep: #091c29;
+      --paper: #f7f3e9;
+      --paper-2: #efe8d9;
+      --white: #fffdf7;
+      --muted: #6a7779;
+      --line: rgba(16, 42, 58, 0.18);
+      --teal: #1e887c;
+      --mint: #75c7b8;
+      --coral: #db6b50;
+      --gold: #c5963d;
+      --shadow: 0 30px 90px rgba(9, 28, 41, 0.13);
+      --display: Georgia, "Songti SC", "STSong", serif;
+      --body: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--body);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { color: var(--teal); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(219, 107, 80, .55);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      color: white;
+      background: var(--ink-deep);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .progress {
+      position: fixed;
+      z-index: 90;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--mint));
+      transition: width 120ms linear;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 80;
+      inset: 0 0 auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 0 clamp(22px, 4vw, 60px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .82);
+      background: rgba(9, 28, 41, .90);
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .toplinks { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+    .toplinks a { text-decoration: none; }
+    .slide-count {
+      min-width: 70px;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .rail {
+      position: fixed;
+      z-index: 70;
+      top: 50%;
+      right: 22px;
+      display: grid;
+      gap: 8px;
+      transform: translateY(-50%);
+    }
+    .rail a {
+      display: grid;
+      width: 30px;
+      height: 20px;
+      place-items: center;
+      color: rgba(16, 42, 58, .5);
+      font-size: 9px;
+      text-decoration: none;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+    .rail a::after {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background: currentColor;
+      transition: width 180ms ease;
+    }
+    .rail a span { position: absolute; opacity: 0; pointer-events: none; }
+    .rail a.active { color: var(--coral); transform: translateX(-4px); }
+    .rail a.active::after { width: 26px; }
+    .slide.dark + .slide .rail a { color: white; }
+
+    main { overflow: clip; }
+    .slide {
+      position: relative;
+      min-height: 100svh;
+      padding: 104px clamp(26px, 7vw, 112px) 72px;
+      scroll-snap-align: start;
+      isolation: isolate;
+    }
+    .slide:nth-child(even):not(.dark) { background: var(--white); }
+    .slide::before {
+      content: attr(data-page);
+      position: absolute;
+      right: clamp(58px, 8vw, 128px);
+      bottom: 28px;
+      color: rgba(16, 42, 58, .38);
+      font-size: 11px;
+      letter-spacing: .14em;
+    }
+    .slide.dark {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 90% 18%, rgba(117, 199, 184, .16), transparent 30rem),
+        var(--ink-deep);
+    }
+    .slide.dark::before { color: rgba(255, 255, 255, .42); }
+    .frame { width: min(1180px, 100%); margin: 0 auto; }
+    .frame.center { min-height: calc(100svh - 176px); display: grid; align-content: center; }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .display { font-family: var(--display); }
+    h1 {
+      max-width: 1000px;
+      margin-bottom: 28px;
+      font-size: clamp(52px, 8vw, 112px);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+    h2 {
+      max-width: 1050px;
+      margin-bottom: clamp(36px, 6vw, 72px);
+      font-size: clamp(36px, 5vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    h3 { font-size: clamp(20px, 2.2vw, 30px); line-height: 1.25; }
+    .lede { max-width: 820px; color: var(--muted); font-size: clamp(18px, 2vw, 24px); }
+    .dark .lede { color: rgba(255, 255, 255, .66); }
+    .accent { color: var(--mint); }
+    .coral { color: var(--coral); }
+    .muted { color: var(--muted); }
+    .mono { font-variant-numeric: tabular-nums; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: 72px;
+      align-items: end;
+    }
+    .hero-side {
+      padding: 34px 0 6px 28px;
+      border-left: 1px solid rgba(255, 255, 255, .22);
+      color: rgba(255, 255, 255, .7);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .hero-side strong { display: block; margin-bottom: 14px; color: var(--mint); font-size: 20px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 42px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .button.primary { border-color: var(--mint); color: var(--ink-deep); background: var(--mint); }
+
+    .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(38px, 7vw, 96px); align-items: center; }
+    .thesis-stack { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .thesis-row {
+      display: grid;
+      grid-template-columns: 54px 160px 1fr;
+      gap: 18px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .thesis-row b:first-child { color: var(--teal); font-family: var(--display); font-size: 20px; }
+    .thesis-row strong { font-size: 19px; }
+    .thesis-row span { color: var(--muted); font-size: 15px; }
+    .big-claim { font-family: var(--display); font-size: clamp(35px, 4.3vw, 60px); line-height: 1.1; letter-spacing: -.035em; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 52px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric { min-height: 164px; padding: 26px 24px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; color: white; background: var(--ink); }
+    .metric strong { display: block; font-family: var(--display); font-size: clamp(38px, 4vw, 58px); line-height: 1; }
+    .metric span { display: block; margin-top: 14px; font-size: 14px; font-weight: 700; }
+    .metric small { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .metric:last-child small { color: rgba(255, 255, 255, .55); }
+    .breaks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .break-item { padding-top: 18px; border-top: 5px solid var(--ink); }
+    .break-item:nth-child(2) { border-color: var(--coral); }
+    .break-item b { color: var(--teal); font-size: 11px; letter-spacing: .14em; }
+    .break-item p { margin: 18px 0 0; font-size: 18px; font-weight: 700; }
+
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 92px; }
+    .timeline::before { content: ""; position: absolute; top: 70px; right: 2%; left: 2%; height: 2px; background: var(--line); }
+    .time-item { position: relative; }
+    .time-item::before {
+      content: attr(data-n);
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      margin: 48px 0 34px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .time-item:last-child::before { border-color: var(--teal); color: white; background: var(--teal); }
+    .time-item b { color: var(--teal); font-size: 11px; letter-spacing: .12em; }
+    .time-item h3 { min-height: 74px; margin: 14px 0; }
+    .time-item p { color: var(--muted); font-size: 15px; }
+    .manifesto {
+      margin-top: 50px;
+      padding: 24px 28px;
+      border: 1px solid rgba(30, 136, 124, .28);
+      background: rgba(117, 199, 184, .13);
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 750;
+    }
+
+    .architecture { display: grid; gap: 14px; }
+    .layer {
+      display: grid;
+      grid-template-columns: 160px 250px 1fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 118px;
+      padding: 24px 30px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    .layer:first-child { color: white; background: var(--ink-deep); }
+    .layer:nth-child(2) { background: #e0f1ed; }
+    .layer b { font-size: 12px; letter-spacing: .12em; }
+    .layer strong { font-family: var(--display); font-size: 24px; }
+    .layer span { color: var(--muted); font-size: 14px; }
+    .layer:first-child span { color: var(--mint); }
+
+    .loop {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 92px 0 62px;
+    }
+    .loop::before { content: ""; position: absolute; top: 31px; left: 5%; right: 5%; height: 6px; background: var(--mint); }
+    .loop-item { position: relative; z-index: 1; text-align: center; }
+    .loop-item i {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 24px;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--ink);
+      font-family: var(--display);
+      font-style: normal;
+      font-weight: 800;
+    }
+    .loop-item:last-child i { background: var(--teal); }
+    .loop-item b { display: block; font-size: 12px; letter-spacing: .08em; }
+    .loop-item span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; }
+
+    .flywheel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas: "creator app launch" "user core project" "blank community blank2";
+      gap: 18px;
+      align-items: center;
+    }
+    .node { min-height: 106px; padding: 22px; border: 1px solid var(--line); background: rgba(255, 253, 247, .9); }
+    .node b { display: block; margin-bottom: 8px; font-family: var(--display); font-size: 21px; }
+    .node span { color: var(--muted); font-size: 13px; }
+    .node.creator { grid-area: creator; background: #e0f1ed; }
+    .node.app { grid-area: app; }
+    .node.launch { grid-area: launch; background: #e0f1ed; }
+    .node.user { grid-area: user; }
+    .node.project { grid-area: project; }
+    .node.community { grid-area: community; }
+    .core {
+      grid-area: core;
+      display: grid;
+      width: 180px;
+      height: 180px;
+      margin: auto;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--ink-deep);
+      box-shadow: 0 0 0 18px rgba(117, 199, 184, .22);
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .fact-stack { display: grid; gap: 16px; }
+    .fact-band { display: grid; grid-template-columns: 130px 140px 1fr; gap: 24px; align-items: center; min-height: 112px; padding: 24px 28px; }
+    .fact-band:nth-child(1) { color: white; background: var(--ink-deep); }
+    .fact-band:nth-child(2) { color: white; background: var(--teal); }
+    .fact-band:nth-child(3) { background: #e0f1ed; }
+    .fact-band b { font-size: 12px; letter-spacing: .12em; }
+    .fact-band strong { font-family: var(--display); font-size: 23px; }
+    .fact-band span { font-size: 14px; }
+    .guardrails { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 34px; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .guardrails span::before { content: "—"; margin-right: 8px; color: var(--coral); }
+
+    .moat { display: grid; grid-template-columns: 1fr 330px; gap: 58px; align-items: start; }
+    .stairs { display: grid; align-items: end; }
+    .stair { display: grid; grid-template-columns: 42px 1fr 180px; gap: 12px; min-height: 58px; padding: 16px 18px; border: 1px solid var(--line); background: var(--white); }
+    .stair + .stair { margin-top: -1px; }
+    .stair:nth-child(2) { margin-left: 8%; }
+    .stair:nth-child(3) { margin-left: 16%; background: #e0f1ed; }
+    .stair:nth-child(4) { margin-left: 24%; background: #d2ebe5; }
+    .stair:nth-child(5) { margin-left: 32%; color: white; background: var(--ink-deep); }
+    .stair b { color: var(--teal); }
+    .stair strong { font-size: 14px; letter-spacing: .05em; }
+    .stair span { color: var(--muted); font-size: 12px; text-align: right; }
+    .stair:last-child span { color: rgba(255, 255, 255, .64); }
+    .gap-list { padding: 26px; border: 1px solid var(--line); background: rgba(255, 253, 247, .72); }
+    .gap-list h3 { margin-bottom: 24px; }
+    .gap-list p { padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .gap-list p:last-child { border: 0; }
+    .gap-list b { display: block; margin-bottom: 4px; color: var(--ink); }
+
+    .money-flow { display: grid; grid-template-columns: 1fr 190px 1fr; gap: 34px; align-items: center; }
+    .revenue-list { border-top: 1px solid var(--line); }
+    .revenue-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .revenue-row strong { display: block; font-size: 15px; }
+    .revenue-row span { color: var(--muted); font-size: 13px; }
+    .revenue-row b { color: var(--teal); font-family: var(--display); font-size: 20px; text-align: right; }
+    .net-box { padding: 34px 22px; color: white; background: var(--ink-deep); text-align: center; }
+    .net-box strong { display: block; font-family: var(--display); font-size: 23px; }
+    .net-box small { display: block; margin-top: 14px; color: var(--mint); }
+    .split-boxes { display: grid; gap: 18px; }
+    .split-box { padding: 25px; border: 1px solid var(--line); background: var(--white); }
+    .split-box:last-child { border-color: rgba(30, 136, 124, .35); background: #e0f1ed; }
+    .split-box b { font-size: 12px; letter-spacing: .1em; }
+    .split-box p { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+
+    .token-route { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .route-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }
+    .route-step { position: relative; min-height: 170px; padding: 28px 20px; border: 1px solid var(--line); background: var(--white); text-align: center; }
+    .route-step:nth-child(2) { background: #e0f1ed; }
+    .route-step:nth-child(3) { color: white; background: var(--ink-deep); }
+    .route-step:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; top: 67px; right: -24px; color: var(--coral); font-size: 28px; }
+    .route-step b { display: block; margin-bottom: 16px; font-size: 12px; letter-spacing: .09em; }
+    .route-step strong { display: block; font-family: var(--display); font-size: 24px; }
+    .route-step span { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .route-step:last-child span { color: var(--mint); }
+    .allocation { display: grid; gap: 18px; }
+    .allocation > div { padding: 28px; color: white; background: var(--teal); }
+    .allocation > div:last-child { background: var(--ink-deep); }
+    .allocation strong { display: block; font-family: var(--display); font-size: 48px; line-height: 1; }
+    .allocation b { display: block; margin: 10px 0 6px; font-size: 15px; letter-spacing: .08em; }
+    .allocation span { color: rgba(255, 255, 255, .72); font-size: 13px; }
+
+    .scenario-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; }
+    .chart { display: grid; gap: 28px; align-content: center; min-height: 420px; padding: 32px 32px 28px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .bar-row { display: grid; grid-template-columns: 80px 1fr 58px; gap: 14px; align-items: center; }
+    .bar-row b { font-size: 12px; letter-spacing: .08em; }
+    .bar-track { height: 34px; background: rgba(16, 42, 58, .06); }
+    .bar { width: var(--w); height: 100%; background: var(--teal); transform-origin: left; }
+    .bar-row:nth-child(2) .bar { background: var(--mint); }
+    .bar-row:nth-child(3) .bar { background: var(--ink); }
+    .bar-row strong { font-family: var(--display); font-size: 20px; text-align: right; }
+    .chart-label { color: var(--muted); font-size: 11px; }
+    .scenario-list { display: grid; gap: 14px; }
+    .scenario-card { display: grid; grid-template-columns: 88px repeat(3, 1fr); gap: 14px; padding: 21px; border: 1px solid var(--line); background: var(--white); align-items: end; }
+    .scenario-card:nth-child(2) { border-color: rgba(30, 136, 124, .38); background: #e0f1ed; }
+    .scenario-card b { color: var(--teal); font-size: 11px; letter-spacing: .08em; }
+    .scenario-card strong { display: block; font-family: var(--display); font-size: 21px; }
+    .scenario-card span { display: block; color: var(--muted); font-size: 10px; }
+    .disclaimer { padding: 15px 18px; border: 1px solid rgba(219, 107, 80, .55); color: var(--coral); font-size: 12px; font-weight: 800; }
+
+    .supply-layout { display: grid; grid-template-columns: 420px 1fr; gap: 90px; align-items: center; }
+    .donut {
+      position: relative;
+      display: grid;
+      width: 360px;
+      height: 360px;
+      margin: auto;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0 50%, var(--mint) 50% 65%, var(--ink-deep) 65% 95%, #c8c6bd 95% 100%);
+      box-shadow: var(--shadow);
+    }
+    .donut::before { content: ""; position: absolute; inset: 78px; border-radius: 50%; background: var(--paper); }
+    .donut strong { position: relative; font-family: var(--display); font-size: 48px; line-height: .9; text-align: center; }
+    .donut strong small { display: block; margin-top: 12px; font-family: var(--body); font-size: 11px; letter-spacing: .12em; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 30px; font-size: 12px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--c); }
+    .term-list { border-top: 1px solid var(--line); }
+    .term { display: grid; grid-template-columns: 110px 1fr; gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .term strong { font-family: var(--display); font-size: 34px; }
+    .term b { font-size: 17px; }
+
+    .phases { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .phase { padding-top: 22px; border-top: 5px solid var(--ink); }
+    .phase:first-child { border-color: var(--teal); }
+    .phase b { color: var(--teal); font-size: 11px; letter-spacing: .12em; }
+    .phase h3 { min-height: 68px; margin: 16px 0; }
+    .phase > p { min-height: 70px; color: var(--muted); font-size: 14px; }
+    .phase hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+    .phase strong { font-size: 15px; }
+
+    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .road-step { position: relative; min-height: 310px; padding: 28px 24px; border: 1px solid var(--line); background: var(--white); }
+    .road-step:nth-child(-n+3) { border-top: 6px solid var(--teal); }
+    .road-step:last-child { border-top: 6px solid var(--ink); }
+    .road-step b { color: var(--teal); font-size: 11px; letter-spacing: .1em; }
+    .road-step h3 { margin: 18px 0 22px; }
+    .road-step p { min-height: 92px; color: var(--muted); font-size: 14px; }
+    .road-step strong { display: block; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
+    .gate { margin-top: 24px; padding: 20px 24px; border: 1px solid rgba(30, 136, 124, .35); background: #e0f1ed; font-size: 14px; font-weight: 700; }
+
+    .closing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; margin: 56px 0; }
+    .closing-item { padding-top: 20px; border-top: 4px solid rgba(255, 255, 255, .35); }
+    .closing-item:nth-child(2) { border-color: var(--mint); }
+    .closing-item b { color: var(--mint); font-size: 11px; letter-spacing: .1em; }
+    .closing-item h3 { margin: 16px 0; font-family: var(--display); }
+    .closing-item p { color: rgba(255, 255, 255, .63); font-size: 15px; }
+    .ask { padding: 26px 30px; color: var(--ink-deep); background: var(--mint); font-size: clamp(18px, 2vw, 24px); font-weight: 800; }
+    .source-line { margin-top: 28px; color: var(--muted); font-size: 10px; }
+    .dark .source-line { color: rgba(255, 255, 255, .42); }
+    .source-line a { margin-right: 12px; }
+
+    .reveal { opacity: .25; transform: translateY(18px); transition: opacity 560ms ease, transform 560ms ease; }
+    .slide.is-active .reveal { opacity: 1; transform: none; }
+    .slide.is-active .reveal:nth-child(2) { transition-delay: 70ms; }
+    .slide.is-active .reveal:nth-child(3) { transition-delay: 140ms; }
+    .slide.is-active .bar { animation: grow 750ms ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+
+    @media (max-width: 900px) {
+      html { scroll-snap-type: none; }
+      .rail { display: none; }
+      .toplinks a:not(.slide-count) { display: none; }
+      .slide { min-height: auto; padding: 96px 22px 64px; }
+      .frame.center { min-height: auto; }
+      .hero-grid, .split, .moat, .money-flow, .token-route, .scenario-layout, .supply-layout { grid-template-columns: 1fr; }
+      .hero-side { display: none; }
+      .metric-strip { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .breaks, .phases, .roadmap { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+      .timeline::before { display: none; }
+      .time-item::before { margin-top: 12px; }
+      .layer, .fact-band { grid-template-columns: 1fr; gap: 8px; }
+      .loop { grid-template-columns: repeat(2, 1fr); gap: 30px 10px; margin-top: 30px; }
+      .loop::before { display: none; }
+      .flywheel { grid-template-columns: 1fr 1fr; grid-template-areas: "core core" "creator app" "launch user" "project community"; }
+      .core { width: 150px; height: 150px; margin-bottom: 16px; }
+      .stairs { display: block; }
+      .stair { grid-template-columns: 36px 1fr; margin-left: 0 !important; }
+      .stair span { grid-column: 2; text-align: left; }
+      .route-line { grid-template-columns: 1fr; }
+      .route-step:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -29px; transform: translateX(50%); }
+      .scenario-card { grid-template-columns: 72px 1fr; }
+      .donut { width: 300px; height: 300px; }
+      .donut::before { inset: 66px; }
+      .closing-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 49px; }
+      h2 { margin-bottom: 34px; font-size: 35px; }
+      .metric-strip, .timeline, .loop, .flywheel, .legend { grid-template-columns: 1fr; }
+      .flywheel { grid-template-areas: "core" "creator" "app" "launch" "user" "project" "community"; }
+      .metric { border-right: 0; border-bottom: 1px solid var(--line); }
+      .thesis-row { grid-template-columns: 44px 1fr; }
+      .thesis-row span { grid-column: 2; }
+      .bar-row { grid-template-columns: 64px 1fr 46px; }
+      .term { grid-template-columns: 90px 1fr; }
+      .donut { width: 260px; height: 260px; }
+      .donut::before { inset: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      .topbar, .rail, .progress, .skip-link { display: none !important; }
+      .slide { min-height: 100vh; page-break-after: always; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#deck">跳到 Pitch Deck</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">OPEN SOCIAL TRADING NETWORK</div>
+    <nav class="toplinks" aria-label="相关文档">
+      <a href="./">产品架构</a>
+      <a href="./tokenomics.html">Tokenomics</a>
+      <a class="slide-count" id="slide-count" href="#s01">01 / 16</a>
+    </nav>
+  </header>
+  <nav class="rail" id="rail" aria-label="Deck 页面导航"></nav>
+
+  <main id="deck">
+    <section class="slide dark" id="s01" data-page="01 / 16">
+      <div class="frame center">
+        <div class="hero-grid">
+          <div>
+            <p class="kicker reveal">Investor pitch · August 2026</p>
+            <h1 class="reveal">Open Social<br><span class="accent">Trading Network</span></h1>
+            <p class="lede reveal">开放协议 + Reference Trading App + 收入驱动的激励层。让交易智慧可迁移、业绩可验证、价值可分配。</p>
+            <div class="hero-actions reveal">
+              <a class="button primary" href="#s02">开始阅读</a>
+              <a class="button" href="./">完整产品架构</a>
+              <a class="button" href="./tokenomics.html">Tokenomics V0.1</a>
+            </div>
+          </div>
+          <aside class="hero-side reveal">
+            <strong>Protocol</strong>
+            Identity · Feed · Signal · Receipt · Attribution
+            <strong style="margin-top:28px">App</strong>
+            Discovery · Risk · Execution · Settlement
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s02" data-page="02 / 16">
+      <div class="frame center">
+        <p class="kicker reveal">The thesis</p>
+        <div class="split">
+          <div class="big-claim reveal">Social Trading 的下一个平台，不是更封闭的 Feed，而是<span class="coral">开放的价值网络</span>。</div>
+          <div class="thesis-stack reveal">
+            <div class="thesis-row"><b>01</b><strong>可迁移图谱</strong><span>身份、关系、内容和声誉不再锁在一个 App。</span></div>
+            <div class="thesis-row"><b>02</b><strong>可验证闭环</strong><span>Signal → Trade → Receipt → P&amp;L → Revenue。</span></div>
+            <div class="thesis-row"><b>03</b><strong>开放分发</strong><span>App、Bot、Wallet、Launchpad 和 Provider 均可接入。</span></div>
+          </div>
+        </div>
+        <p class="manifesto reveal">Reference App 负责最佳体验；协议层负责把网络价值留给整个生态。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s03" data-page="03 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Category signal</p>
+        <h2 class="reveal">需求已经被证明，但交易关系仍被锁在平台里</h2>
+        <div class="metric-strip reveal">
+          <div class="metric"><strong class="mono">625K+</strong><span>注册用户</span><small>Fomo 2026-06 公司口径</small></div>
+          <div class="metric"><strong class="mono">$4B+</strong><span>累计交易量</span><small>Fomo 2026-06 公司口径</small></div>
+          <div class="metric"><strong class="mono">110M</strong><span>社交互动</span><small>Fomo 2026-06 公司口径</small></div>
+          <div class="metric"><strong class="mono">$75M</strong><span>Series B</span><small>Fomo / Index 2026-06 公告</small></div>
+        </div>
+        <div class="breaks reveal">
+          <div class="break-item"><b>DISCOVERY</b><p>Alpha 分散在 X、Telegram、Discord 和封闭 Feed。</p></div>
+          <div class="break-item"><b>TRUST</b><p>截图式 P&amp;L、利益关系与交易来源难以验证。</p></div>
+          <div class="break-item"><b>VALUE</b><p>Signal 与成交之间缺少确定归因，价值无法可信分配。</p></div>
+        </div>
+        <p class="source-line">注：以上指标均为公司披露，未经独立审计；用于证明品类需求，不代表本项目业绩。来源：<a href="https://fomo.family/blog/fomo-series-b">Fomo Series B</a><a href="https://www.indexventures.com/perspectives/on-chain-trading-goes-mainstream-fomos-75-million-series-b/">Index Ventures</a></p>
+      </div>
+    </section>
+
+    <section class="slide" id="s04" data-page="04 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Why now</p>
+        <h2 class="reveal">四股技术与商业力量，正在同一个窗口汇合</h2>
+        <div class="timeline reveal">
+          <article class="time-item" data-n="01"><b>NOSTR</b><h3>可携带的身份、关系与签名事件</h3><p>开放社交图谱：换客户端不重建关系。</p></article>
+          <article class="time-item" data-n="02"><b>AGENTS</b><h3>人与 Agent 使用同一种可审计身份</h3><p>新型供给：研究、风控和执行可以独立分工。</p></article>
+          <article class="time-item" data-n="03"><b>ONCHAIN</b><h3>成交、资产和结算天然可验证</h3><p>金融事实：Receipt 与 P&amp;L 可以追溯。</p></article>
+          <article class="time-item" data-n="04"><b>MONETIZATION</b><h3>订阅、归因与 Launchpad 已证明支付意愿</h3><p>收入网络：价值可以按贡献自动分配。</p></article>
+        </div>
+        <p class="manifesto reveal">关键变化：Nostr 不再只是内容协议；它可以成为人、Agent、Community 与金融应用之间的开放协调层。</p>
+        <p class="source-line">来源：<a href="https://github.com/nostr-protocol/nostr">Nostr</a><a href="https://block.xyz/inside/introducing-buzz-where-humans-and-agents-work-together">Buzz</a><a href="https://pump.fun/">Pump.fun</a><a href="https://four.meme/">Four.meme</a></p>
+      </div>
+    </section>
+
+    <section class="slide dark" id="s05" data-page="05 / 16">
+      <div class="frame">
+        <p class="kicker reveal">The solution</p>
+        <h2 class="reveal">两层产品定位，三层技术实现</h2>
+        <div class="architecture reveal">
+          <div class="layer"><b>01 · OPEN</b><strong>开放 Nostr Social Trading Protocol</strong><span>Identity · Feed · Group · Signal · Offer · Attribution · Receipt · Attestation · Launch Intent</span></div>
+          <div class="layer"><b>02 · REPLACEABLE</b><strong>Provider Network</strong><span>Relay · Indexer · Market Data · Risk · Access · Settlement · Launchpad Adapter · Execution</span></div>
+          <div class="layer"><b>03 · FIRST CLIENT</b><strong>Reference Trading App</strong><span>最佳 Feed、Creator、Community、Project、Launch、Risk 与 Trading 体验</span></div>
+        </div>
+        <p class="source-line">协议无客户端特权 · 服务可替换 · 体验可商业化。完整说明见 <a href="./">产品与技术架构</a>。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s06" data-page="06 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Product loop</p>
+        <h2 class="reveal">每一次交易，都把内容、执行与收入变成同一条证据链</h2>
+        <div class="loop reveal">
+          <div class="loop-item"><i>1</i><b>SIGNAL</b><span>结构化观点<br>风险与披露</span></div>
+          <div class="loop-item"><i>2</i><b>ACCESS</b><span>订阅或解锁<br>权限可验证</span></div>
+          <div class="loop-item"><i>3</i><b>TRADE</b><span>用户明确行动<br>自定义风险</span></div>
+          <div class="loop-item"><i>4</i><b>RECEIPT</b><span>成交与链上<br>结果可追溯</span></div>
+          <div class="loop-item"><i>5</i><b>REVENUE</b><span>净收入归因<br>自动分账</span></div>
+          <div class="loop-item"><i>6</i><b>REPUTATION</b><span>P&amp;L Attestation<br>驱动下一次发现</span></div>
+        </div>
+        <p class="manifesto reveal">开放协议保存可迁移事实；Reference App 把事实组合成最快、最安全、最可解释的交易体验。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s07" data-page="07 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Network effects</p>
+        <h2 class="reveal">一个协议，让六类参与者共享同一增长飞轮</h2>
+        <div class="flywheel reveal">
+          <div class="node creator"><b>Creator / Agent</b><span>生产交易智慧与可验证结果</span></div>
+          <div class="node app"><b>App / Bot / Wallet</b><span>提供分发、工具与用户体验</span></div>
+          <div class="node launch"><b>Launchpad / Venue</b><span>提供发行、流动性与执行</span></div>
+          <div class="node user"><b>User / Trader</b><span>贡献注意力、订阅与交易</span></div>
+          <div class="core">OPEN<br>PROTOCOL</div>
+          <div class="node project"><b>Project Team</b><span>提供资产、信息与 Campaign 预算</span></div>
+          <div class="node community"><b>Community / Clan</b><span>组织用户、策展内容与管理 Treasury</span></div>
+        </div>
+        <p class="manifesto reveal">稳定币结算真实价值；Protocol Token 把部分收入重新路由给下一轮有效贡献。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s08" data-page="08 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Architecture principle</p>
+        <h2 class="reveal">把可迁移性开放，把体验质量交给专业服务</h2>
+        <div class="fact-stack reveal">
+          <div class="fact-band"><b>NOSTR</b><strong>社交事实</strong><span>Identity · Follow Graph · Thesis · Signal · Offer · Community · Receipt · Attestation</span></div>
+          <div class="fact-band"><b>CHAIN</b><strong>金融事实</strong><span>Asset · Ownership · Execution · Settlement · Treasury · Vesting · Liquidity</span></div>
+          <div class="fact-band"><b>PROVIDERS</b><strong>产品质量</strong><span>Index · Search · Market Data · Risk · Access · Attribution · Routing · Compliance</span></div>
+        </div>
+        <div class="guardrails reveal"><span>Social Key ≠ Wallet Key</span><span>Agent 身份 ≠ 资金权限</span><span>公共 Relay 永不承载 KYC、私钥与未成交订单</span></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s09" data-page="09 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Defensibility</p>
+        <h2 class="reveal">开放图谱不是放弃护城河，而是把护城河推向更高价值层</h2>
+        <div class="moat reveal">
+          <div class="stairs">
+            <div class="stair"><b>01</b><strong>PORTABLE GRAPH</strong><span>协议开放</span></div>
+            <div class="stair"><b>02</b><strong>VERIFIED OUTCOMES</strong><span>方法与数据复利</span></div>
+            <div class="stair"><b>03</b><strong>DISTRIBUTION DEFAULT</strong><span>Creator / Community 供给</span></div>
+            <div class="stair"><b>04</b><strong>EXECUTION + RISK + DATA</strong><span>体验与可靠性</span></div>
+            <div class="stair"><b>05</b><strong>REVENUE NETWORK</strong><span>结算、归因与生态激励</span></div>
+          </div>
+          <aside class="gap-list">
+            <h3>Competitive gap</h3>
+            <p><b>Closed social trading</b>体验强，图谱与收入锁定</p>
+            <p><b>Telegram / Discord</b>关系强，执行与归因弱</p>
+            <p><b>Launchpads</b>发行强，社交声誉弱</p>
+            <p><b>Generic Nostr clients</b>图谱开放，交易闭环缺失</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s10" data-page="10 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Business model</p>
+        <h2 class="reveal">先用稳定币赚到真实收入，再让 Token 捕获增长</h2>
+        <div class="money-flow reveal">
+          <div class="revenue-list">
+            <div class="revenue-row"><div><strong>Creator / Community</strong><span>订阅与付费内容</span></div><b>10%–15%</b></div>
+            <div class="revenue-row"><div><strong>Project Team</strong><span>Campaign / Bounty</span></div><b>5%–10%</b></div>
+            <div class="revenue-row"><div><strong>App / Partner</strong><span>Attribution / Settlement</span></div><b>1%–3%</b></div>
+            <div class="revenue-row"><div><strong>Trading / Data / Launch</strong><span>Integrator、API、Provider</span></div><b>协议定价</b></div>
+          </div>
+          <div class="net-box"><strong>Net Platform Revenue</strong><small>扣除外部分成、执行成本、退款、税费与风险准备</small></div>
+          <div class="split-boxes">
+            <div class="split-box"><b>COMPANY REVENUE</b><p>团队、产品、市场、法律与基础设施。</p></div>
+            <div class="split-box"><b>PROTOCOL ROUTER</b><p>公开政策下的协议收入与生态回流。</p></div>
+          </div>
+        </div>
+        <p class="source-line">费率均为 V0.1 建模范围，不代表最终定价。Token 不是强制支付媒介。详见 <a href="./tokenomics.html">Tokenomics V0.1</a>。</p>
+      </div>
+    </section>
+
+    <section class="slide dark" id="s11" data-page="11 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Token value capture</p>
+        <h2 class="reveal">只有业务先创造收入，Token 才开始捕获价值</h2>
+        <div class="token-route reveal">
+          <div class="route-line">
+            <div class="route-step"><b>NET APP REVENUE</b><strong>真实净收入</strong><span>业务先成立</span></div>
+            <div class="route-step"><b>ROUTER</b><strong>5% / 15% / 25%</strong><span>冷启动 / 增长 / 成熟</span></div>
+            <div class="route-step"><b>BUYBACK</b><strong>5% / 20% / 30%</strong><span>占 Router 的阶段比例</span></div>
+          </div>
+          <div class="allocation">
+            <div><strong>70%</strong><b>GROWTH VAULT</b><span>奖励 Creator、Community、User、Developer、Partner 与 Verifier 的有效贡献。</span></div>
+            <div><strong>30%</strong><b>BURN</b><span>降低总供应，但不承诺 Token 价格底线。</span></div>
+          </div>
+        </div>
+        <p class="source-line">Stake-to-Benefit：费率折扣 · API 容量 · Reward 上限 · Provider Bond · Governance。无固定 APR，不奖励原始交易量。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s12" data-page="12 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Illustrative mechanism test</p>
+        <h2 class="reveal">随着业务成熟，收入捕获率从 0.25% 提升至 7.5%</h2>
+        <div class="scenario-layout reveal">
+          <div class="chart" aria-label="Buyback 占 Net App Revenue 比例">
+            <div class="bar-row"><b>COLD</b><div class="bar-track"><div class="bar" style="--w:3.33%"></div></div><strong>0.25%</strong></div>
+            <div class="bar-row"><b>GROWTH</b><div class="bar-track"><div class="bar" style="--w:40%"></div></div><strong>3.0%</strong></div>
+            <div class="bar-row"><b>MATURE</b><div class="bar-track"><div class="bar" style="--w:100%"></div></div><strong>7.5%</strong></div>
+            <div class="chart-label">Buyback Budget as % of Net App Revenue</div>
+          </div>
+          <div class="scenario-list">
+            <div class="scenario-card"><b>COLD</b><div><strong>$1.2M</strong><span>NET REVENUE</span></div><div><strong>$3K</strong><span>BUYBACK</span></div><div><strong>$2.1K / $0.9K</strong><span>VAULT / BURN</span></div></div>
+            <div class="scenario-card"><b>GROWTH</b><div><strong>$6M</strong><span>NET REVENUE</span></div><div><strong>$180K</strong><span>BUYBACK</span></div><div><strong>$126K / $54K</strong><span>VAULT / BURN</span></div></div>
+            <div class="scenario-card"><b>MATURE</b><div><strong>$24M</strong><span>NET REVENUE</span></div><div><strong>$1.8M</strong><span>BUYBACK</span></div><div><strong>$1.26M / $540K</strong><span>VAULT / BURN</span></div></div>
+            <div class="disclaimer">机制敏感度演算，不是收入、Token 价格或投资回报预测。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s13" data-page="13 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Token supply · V0.1</p>
+        <h2 class="reveal">供应设计偏向生态增长，也延迟内部人流动性</h2>
+        <div class="supply-layout reveal">
+          <div>
+            <div class="donut"><strong>1B<small>FIXED SUPPLY</small></strong></div>
+            <div class="legend">
+              <span style="--c:var(--teal)">Community / Ecosystem 50%</span>
+              <span style="--c:var(--mint)">Treasury 15%</span>
+              <span style="--c:var(--ink-deep)">Team + Investors 30%</span>
+              <span style="--c:#c8c6bd">Liquidity 5%</span>
+            </div>
+          </div>
+          <div class="term-list">
+            <div class="term"><strong>10%</strong><b>TGE 初始流通</b></div>
+            <div class="term"><strong>1Y</strong><b>Team / Investor 最低 Cliff</b></div>
+            <div class="term"><strong>8Y</strong><b>Growth Emission 递减窗口</b></div>
+            <div class="term"><strong>3–6M</strong><b>TGE 前 Shadow Tokenomics</b></div>
+            <p class="disclaimer" style="margin-top:24px">Points 不承诺固定兑换；所有参数需经财务、反女巫与法律评估。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s14" data-page="14 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Go-to-market</p>
+        <h2 class="reveal">先用高质量供给穿透用户，再把分发开放给生态</h2>
+        <div class="phases reveal">
+          <article class="phase"><b>01 · CREATORS + CLANS</b><h3>有公开记录的 Trader、Agent 与活跃交易社区</h3><p>Paid Signal · Verified Receipt · Community Revenue</p><hr><strong>证明用户愿意为可信决策付费。</strong></article>
+          <article class="phase"><b>02 · APPS + BOTS</b><h3>Wallet、Trading Bot、第三方 Client 与 Verifier</h3><p>SDK · Attribution · Settlement · API Capacity</p><hr><strong>证明价值不只发生在第一方 App。</strong></article>
+          <article class="phase"><b>03 · PROJECTS + LAUNCHPADS</b><h3>Meme / Altcoin Team 与发行、交易 Provider</h3><p>Campaign · Project Hub · Launch Discovery</p><hr><strong>把预算、发行与交易分发接入同一网络。</strong></article>
+        </div>
+        <p class="manifesto reveal">Nostr 是开放基础设施，不是获客渠道；增长从 Creator、Clan 与交易价值开始。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s15" data-page="15 / 16">
+      <div class="frame">
+        <p class="kicker reveal">Roadmap / round unlocks</p>
+        <h2 class="reveal">本轮资金的目标：把协议设计推进到可验证的网络采用</h2>
+        <div class="roadmap reveal">
+          <article class="road-step"><b>PHASE 0</b><h3>协议边界</h3><p>Schema · Key 分离<br>Relay 恢复 · Conformance</p><strong>退出：第三方可重建公开数据</strong></article>
+          <article class="road-step"><b>PHASE 1</b><h3>可信交易 MVP</h3><p>Feed · Verified Card<br>手动交易 · 独立 Verifier</p><strong>退出：完成可信发现到复盘</strong></article>
+          <article class="road-step"><b>PHASE 2</b><h3>收入闭环</h3><p>Paid Channel · Attribution<br>稳定币结算 · Public Community</p><strong>退出：第三方 Offer 可被消费</strong></article>
+          <article class="road-step"><b>PHASE 3</b><h3>生态扩张</h3><p>Project Hub · Clan<br>Launchpad Adapter · Campaign</p><strong>退出：Provider 可比较与替换</strong></article>
+        </div>
+        <div class="gate reveal"><b>TGE GATE：</b>3–6 个月 Shadow Tokenomics · 正贡献毛利 · 多个独立接入方 · 第一方 App 外活动建议达到 25%–40%</div>
+      </div>
+    </section>
+
+    <section class="slide dark" id="s16" data-page="16 / 16">
+      <div class="frame center">
+        <p class="kicker reveal">The investment case</p>
+        <h1 class="reveal" style="font-size:clamp(48px,7vw,92px)">Build the category,<br><span class="accent">not another closed app.</span></h1>
+        <div class="closing-grid reveal">
+          <article class="closing-item"><b>01</b><h3>Portable graph</h3><p>用户、Creator 与 Community 不再从零开始。</p></article>
+          <article class="closing-item"><b>02</b><h3>Verified value</h3><p>交易结果、归因与分账形成可审计闭环。</p></article>
+          <article class="closing-item"><b>03</b><h3>Revenue-backed network</h3><p>真实收入驱动增长，而不是用排放制造增长。</p></article>
+        </div>
+        <div class="ask reveal">当前目标：融资推进 Phase 0–2，并引入 Trading、Wallet、Nostr、Launchpad 与 Creator 生态的设计伙伴。</div>
+        <p class="source-line">团队背景、融资金额与条款待创始人在正式路演版补充。本 Deck 不构成 Token 发行、收益或投资承诺。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const rail = document.getElementById("rail");
+      const count = document.getElementById("slide-count");
+      const progress = document.getElementById("progress");
+
+      rail.innerHTML = slides.map((slide, index) =>
+        `<a href="#${slide.id}" aria-label="第 ${index + 1} 页"><span>${index + 1}</span></a>`
+      ).join("");
+      const links = [...rail.querySelectorAll("a")];
+
+      const activate = (index) => {
+        slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+        links.forEach((link, i) => link.classList.toggle("active", i === index));
+        count.textContent = `${String(index + 1).padStart(2, "0")} / ${slides.length}`;
+        count.href = `#${slides[index].id}`;
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) activate(slides.indexOf(visible.target));
+      }, { threshold: [.35, .55, .75] });
+      slides.forEach((slide) => observer.observe(slide));
+
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, scrollY / max * 100) : 0}%`;
+      };
+      addEventListener("scroll", updateProgress, { passive: true });
+      addEventListener("resize", updateProgress);
+      updateProgress();
+
+      addEventListener("keydown", (event) => {
+        if (event.target.matches("input, textarea, select, button")) return;
+        const current = Math.max(0, links.findIndex((link) => link.classList.contains("active")));
+        const nextKey = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(event.key);
+        const prevKey = ["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key);
+        if (!nextKey && !prevKey) return;
+        event.preventDefault();
+        const target = Math.max(0, Math.min(slides.length - 1, current + (nextKey ? 1 : -1)));
+        slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      activate(0);
+    })();
+  </script>
+</body>
+</html>
