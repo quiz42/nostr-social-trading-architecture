@@ -306,7 +306,7 @@
     .loop {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 10px;
       margin: 92px 0 62px;
     }
@@ -397,7 +397,7 @@
     .revenue-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
     .revenue-row strong { display: block; font-size: 15px; }
     .revenue-row span { color: var(--muted); font-size: 13px; }
-    .revenue-row b { color: var(--teal); font-family: var(--display); font-size: 20px; text-align: right; }
+    .revenue-row b { color: var(--teal); font-size: 11px; letter-spacing: .08em; text-align: right; }
     .net-box { padding: 34px 22px; color: white; background: var(--ink-deep); text-align: center; }
     .net-box strong { display: block; font-family: var(--display); font-size: 23px; }
     .net-box small { display: block; margin-top: 14px; color: var(--mint); }
@@ -420,49 +420,9 @@
     .allocation { display: grid; gap: 18px; }
     .allocation > div { padding: 28px; color: white; background: var(--teal); }
     .allocation > div:last-child { background: var(--ink-deep); }
-    .allocation strong { display: block; font-family: var(--display); font-size: 48px; line-height: 1; }
+    .allocation strong { display: block; font-family: var(--display); font-size: clamp(30px, 3vw, 44px); line-height: 1; }
     .allocation b { display: block; margin: 10px 0 6px; font-size: 15px; letter-spacing: .08em; }
     .allocation span { color: rgba(255, 255, 255, .72); font-size: 13px; }
-
-    .scenario-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; }
-    .chart { display: grid; gap: 28px; align-content: center; min-height: 420px; padding: 32px 32px 28px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .bar-row { display: grid; grid-template-columns: 80px 1fr 58px; gap: 14px; align-items: center; }
-    .bar-row b { font-size: 12px; letter-spacing: .08em; }
-    .bar-track { height: 34px; background: rgba(16, 42, 58, .06); }
-    .bar { width: var(--w); height: 100%; background: var(--teal); transform-origin: left; }
-    .bar-row:nth-child(2) .bar { background: var(--mint); }
-    .bar-row:nth-child(3) .bar { background: var(--ink); }
-    .bar-row strong { font-family: var(--display); font-size: 20px; text-align: right; }
-    .chart-label { color: var(--muted); font-size: 11px; }
-    .scenario-list { display: grid; gap: 14px; }
-    .scenario-card { display: grid; grid-template-columns: 88px repeat(3, 1fr); gap: 14px; padding: 21px; border: 1px solid var(--line); background: var(--white); align-items: end; }
-    .scenario-card:nth-child(2) { border-color: rgba(30, 136, 124, .38); background: #e0f1ed; }
-    .scenario-card b { color: var(--teal); font-size: 11px; letter-spacing: .08em; }
-    .scenario-card strong { display: block; font-family: var(--display); font-size: 21px; }
-    .scenario-card span { display: block; color: var(--muted); font-size: 10px; }
-    .disclaimer { padding: 15px 18px; border: 1px solid rgba(219, 107, 80, .55); color: var(--coral); font-size: 12px; font-weight: 800; }
-
-    .supply-layout { display: grid; grid-template-columns: 420px 1fr; gap: 90px; align-items: center; }
-    .donut {
-      position: relative;
-      display: grid;
-      width: 360px;
-      height: 360px;
-      margin: auto;
-      place-items: center;
-      border-radius: 50%;
-      background: conic-gradient(var(--teal) 0 50%, var(--mint) 50% 65%, var(--ink-deep) 65% 95%, #c8c6bd 95% 100%);
-      box-shadow: var(--shadow);
-    }
-    .donut::before { content: ""; position: absolute; inset: 78px; border-radius: 50%; background: var(--paper); }
-    .donut strong { position: relative; font-family: var(--display); font-size: 48px; line-height: .9; text-align: center; }
-    .donut strong small { display: block; margin-top: 12px; font-family: var(--body); font-size: 11px; letter-spacing: .12em; }
-    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 30px; font-size: 12px; }
-    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--c); }
-    .term-list { border-top: 1px solid var(--line); }
-    .term { display: grid; grid-template-columns: 110px 1fr; gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: center; }
-    .term strong { font-family: var(--display); font-size: 34px; }
-    .term b { font-size: 17px; }
 
     .phases { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
     .phase { padding-top: 22px; border-top: 5px solid var(--ink); }
@@ -491,15 +451,58 @@
     .closing-item p { color: rgba(255, 255, 255, .63); font-size: 15px; }
     .ask { padding: 26px 30px; color: var(--ink-deep); background: var(--mint); font-size: clamp(18px, 2vw, 24px); font-weight: 800; }
     .source-line { margin-top: 28px; color: var(--muted); font-size: 10px; }
-    .dark .source-line { color: rgba(255, 255, 255, .42); }
+    .dark .source-line { color: rgba(255, 255, 255, .68); }
+    .dark .source-line a { color: var(--mint); }
+    .dark .layer:first-child { border-color: rgba(117, 199, 184, .38); background: #123748; }
+    .dark .allocation > div:last-child { border: 1px solid rgba(117, 199, 184, .35); }
+    .dark .route-step:nth-child(3) { border-color: rgba(117, 199, 184, .35); background: #123748; }
     .source-line a { margin-right: 12px; }
 
     .reveal { opacity: .25; transform: translateY(18px); transition: opacity 560ms ease, transform 560ms ease; }
     .slide.is-active .reveal { opacity: 1; transform: none; }
     .slide.is-active .reveal:nth-child(2) { transition-delay: 70ms; }
     .slide.is-active .reveal:nth-child(3) { transition-delay: 140ms; }
-    .slide.is-active .bar { animation: grow 750ms ease-out both; }
-    @keyframes grow { from { transform: scaleX(0); } }
+    @media (min-width: 901px) and (max-height: 800px) {
+      .slide { padding-top: 84px; padding-bottom: 44px; }
+      .frame.center { min-height: calc(100svh - 128px); }
+      h1 { font-size: clamp(48px, 6.4vw, 82px) !important; }
+      h2 { margin-bottom: 28px; font-size: clamp(34px, 3.8vw, 50px); }
+      .metric-strip { margin-bottom: 26px; }
+      .metric { min-height: 120px; padding: 18px 22px; }
+      .timeline { margin-top: 24px; }
+      .time-item::before { margin: 18px 0 16px; }
+      .time-item h3 { min-height: 54px; margin: 8px 0; }
+      .manifesto { margin-top: 24px; padding: 18px 24px; }
+      .layer { min-height: 88px; padding: 16px 24px; }
+      .loop { margin: 40px 0 28px; }
+      .loop-item i { width: 52px; height: 52px; margin-bottom: 16px; }
+      .loop::before { top: 26px; }
+      .node { min-height: 82px; padding: 16px; }
+      .flywheel { gap: 12px; }
+      .core { width: 132px; height: 132px; font-size: 20px; box-shadow: 0 0 0 12px rgba(117, 199, 184, .22); }
+      .fact-band { min-height: 88px; padding: 18px 24px; }
+      .guardrails { margin-top: 20px; }
+      .moat { gap: 40px; }
+      .stair { min-height: 48px; padding: 12px 16px; }
+      .gap-list { padding: 20px; }
+      .money-flow { gap: 24px; }
+      .net-box { padding: 24px 18px; }
+      .route-step { min-height: 150px; padding: 22px 16px; }
+      .allocation { gap: 12px; }
+      .allocation > div { padding: 20px 24px; }
+      .phases { gap: 34px; }
+      .phase h3 { min-height: 56px; margin: 12px 0; }
+      .phase > p { min-height: 56px; }
+      .phase hr { margin: 16px 0; }
+      .roadmap { gap: 16px; }
+      .road-step { min-height: 250px; padding: 18px; }
+      .road-step h3 { margin: 14px 0; }
+      .road-step p { min-height: 70px; }
+      .gate { margin-top: 14px; padding: 14px 20px; }
+      .closing-grid { margin: 28px 0; }
+      .ask { padding: 18px 24px; }
+      .source-line { margin-top: 16px; }
+    }
 
     @media (max-width: 900px) {
       html { scroll-snap-type: none; }
@@ -507,7 +510,7 @@
       .toplinks a:not(.slide-count) { display: none; }
       .slide { min-height: auto; padding: 96px 22px 64px; }
       .frame.center { min-height: auto; }
-      .hero-grid, .split, .moat, .money-flow, .token-route, .scenario-layout, .supply-layout { grid-template-columns: 1fr; }
+      .hero-grid, .split, .moat, .money-flow, .token-route { grid-template-columns: 1fr; }
       .hero-side { display: none; }
       .metric-strip { grid-template-columns: 1fr 1fr; }
       .metric:nth-child(2) { border-right: 0; }
@@ -526,24 +529,20 @@
       .stair span { grid-column: 2; text-align: left; }
       .route-line { grid-template-columns: 1fr; }
       .route-step:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -29px; transform: translateX(50%); }
-      .scenario-card { grid-template-columns: 72px 1fr; }
-      .donut { width: 300px; height: 300px; }
-      .donut::before { inset: 66px; }
       .closing-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
-      h1 { font-size: 49px; }
+      body, main, .slide, .frame { max-width: 100%; overflow-x: hidden; }
+      h1 { font-size: 43px; overflow-wrap: anywhere; }
       h2 { margin-bottom: 34px; font-size: 35px; }
-      .metric-strip, .timeline, .loop, .flywheel, .legend { grid-template-columns: 1fr; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .button { justify-content: center; }
+      .metric-strip, .timeline, .loop, .flywheel { grid-template-columns: 1fr; }
       .flywheel { grid-template-areas: "core" "creator" "app" "launch" "user" "project" "community"; }
       .metric { border-right: 0; border-bottom: 1px solid var(--line); }
       .thesis-row { grid-template-columns: 44px 1fr; }
       .thesis-row span { grid-column: 2; }
-      .bar-row { grid-template-columns: 64px 1fr 46px; }
-      .term { grid-template-columns: 90px 1fr; }
-      .donut { width: 260px; height: 260px; }
-      .donut::before { inset: 58px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -600,14 +599,14 @@
       <div class="frame center">
         <p class="kicker reveal">The thesis</p>
         <div class="split">
-          <div class="big-claim reveal">Social Trading 的下一个平台，不是更封闭的 Feed，而是<span class="coral">开放的价值网络</span>。</div>
+          <div class="big-claim reveal">先把一条交易建议变成<span class="coral">可购买、可验证、可归因、可分账</span>的交易对象。</div>
           <div class="thesis-stack reveal">
-            <div class="thesis-row"><b>01</b><strong>可迁移图谱</strong><span>身份、关系、内容和声誉不再锁在一个 App。</span></div>
-            <div class="thesis-row"><b>02</b><strong>可验证闭环</strong><span>Signal → Trade → Receipt → P&amp;L → Revenue。</span></div>
+            <div class="thesis-row"><b>01</b><strong>可验证闭环</strong><span>Signal → Authorization → Trade → Receipt → Revenue。</span></div>
+            <div class="thesis-row"><b>02</b><strong>可迁移图谱</strong><span>身份、关系、内容和声誉不再锁在一个 App。</span></div>
             <div class="thesis-row"><b>03</b><strong>开放分发</strong><span>App、Bot、Wallet、Launchpad 和 Provider 均可接入。</span></div>
           </div>
         </div>
-        <p class="manifesto reveal">Reference App 负责最佳体验；协议层负责把网络价值留给整个生态。</p>
+        <p class="manifesto reveal">Reference App 先建立需求；开放协议再把同一套交易与收入对象交给整个生态。</p>
       </div>
     </section>
 
@@ -648,46 +647,48 @@
     <section class="slide dark" id="s05" data-page="05 / 16">
       <div class="frame">
         <p class="kicker reveal">The solution</p>
-        <h2 class="reveal">两层产品定位，三层技术实现</h2>
+        <h2 class="reveal">Reference App 建立需求，开放协议保留网络</h2>
         <div class="architecture reveal">
-          <div class="layer"><b>01 · OPEN</b><strong>开放 Nostr Social Trading Protocol</strong><span>Identity · Feed · Group · Signal · Offer · Attribution · Receipt · Attestation · Launch Intent</span></div>
-          <div class="layer"><b>02 · REPLACEABLE</b><strong>Provider Network</strong><span>Relay · Indexer · Market Data · Risk · Access · Settlement · Launchpad Adapter · Execution</span></div>
-          <div class="layer"><b>03 · FIRST CLIENT</b><strong>Reference Trading App</strong><span>最佳 Feed、Creator、Community、Project、Launch、Risk 与 Trading 体验</span></div>
+          <div class="layer"><b>01 · WIN</b><strong>Reference Trading App</strong><span>用最佳 Feed、Creator、Community、Risk 与 Trading 体验跑通第一个收入闭环</span></div>
+          <div class="layer"><b>02 · RETAIN</b><strong>开放 Nostr Trading Protocol</strong><span>Identity · Signal · Offer · Authorization · Attribution · Receipt · Attestation · Revenue Code</span></div>
+          <div class="layer"><b>03 · SCALE</b><strong>Replaceable Provider Network</strong><span>Relay · Indexer · Market Data · Risk · Settlement · Launchpad Adapter · Execution</span></div>
         </div>
-        <p class="source-line">协议无客户端特权 · 服务可替换 · 体验可商业化。完整说明见 <a href="./">产品与技术架构</a>。</p>
+        <p class="source-line">第一方产品不是 Demo，而是需求、数据与收入的起点；协议无客户端特权，Provider 可替换。完整说明见 <a href="./">产品与技术架构</a>。</p>
       </div>
     </section>
 
     <section class="slide" id="s06" data-page="06 / 16">
       <div class="frame">
         <p class="kicker reveal">Product loop</p>
-        <h2 class="reveal">每一次交易，都把内容、执行与收入变成同一条证据链</h2>
+        <h2 class="reveal">一次授权，把 Signal、成交与收入变成同一条证据链</h2>
         <div class="loop reveal">
           <div class="loop-item"><i>1</i><b>SIGNAL</b><span>结构化观点<br>风险与披露</span></div>
           <div class="loop-item"><i>2</i><b>ACCESS</b><span>订阅或解锁<br>权限可验证</span></div>
-          <div class="loop-item"><i>3</i><b>TRADE</b><span>用户明确行动<br>自定义风险</span></div>
-          <div class="loop-item"><i>4</i><b>RECEIPT</b><span>成交与链上<br>结果可追溯</span></div>
-          <div class="loop-item"><i>5</i><b>REVENUE</b><span>净收入归因<br>自动分账</span></div>
-          <div class="loop-item"><i>6</i><b>REPUTATION</b><span>P&amp;L Attestation<br>驱动下一次发现</span></div>
+          <div class="loop-item"><i>3</i><b>AUTHORIZE</b><span>批准收费上限<br>随时可撤销</span></div>
+          <div class="loop-item"><i>4</i><b>TRADE</b><span>用户明确行动<br>自定义风险</span></div>
+          <div class="loop-item"><i>5</i><b>RECEIPT</b><span>Signal × Client<br>× Venue</span></div>
+          <div class="loop-item"><i>6</i><b>SETTLE</b><span>稳定币归因<br>自动分账</span></div>
+          <div class="loop-item"><i>7</i><b>REPUTATION</b><span>P&amp;L Attestation<br>驱动下一次发现</span></div>
         </div>
-        <p class="manifesto reveal">开放协议保存可迁移事实；Reference App 把事实组合成最快、最安全、最可解释的交易体验。</p>
+        <p class="manifesto reveal">Revenue Code 明确谁被授权、哪笔成交触发、如何撤销，以及 Creator、Clan、App 与 Provider 如何结算。</p>
+        <p class="source-line">机制参照：<a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes">Hyperliquid Builder Codes</a> 的订单级授权、收费与撤销设计。</p>
       </div>
     </section>
 
     <section class="slide" id="s07" data-page="07 / 16">
       <div class="frame">
         <p class="kicker reveal">Network effects</p>
-        <h2 class="reveal">一个协议，让六类参与者共享同一增长飞轮</h2>
+        <h2 class="reveal">飞轮的中心不是协议，而是可验证的收入事件</h2>
         <div class="flywheel reveal">
           <div class="node creator"><b>Creator / Agent</b><span>生产交易智慧与可验证结果</span></div>
           <div class="node app"><b>App / Bot / Wallet</b><span>提供分发、工具与用户体验</span></div>
           <div class="node launch"><b>Launchpad / Venue</b><span>提供发行、流动性与执行</span></div>
           <div class="node user"><b>User / Trader</b><span>贡献注意力、订阅与交易</span></div>
-          <div class="core">OPEN<br>PROTOCOL</div>
+          <div class="core">VERIFIED<br>REVENUE</div>
           <div class="node project"><b>Project Team</b><span>提供资产、信息与 Campaign 预算</span></div>
           <div class="node community"><b>Community / Clan</b><span>组织用户、策展内容与管理 Treasury</span></div>
         </div>
-        <p class="manifesto reveal">稳定币结算真实价值；Protocol Token 把部分收入重新路由给下一轮有效贡献。</p>
+        <p class="manifesto reveal">同一笔价值被生产、消费、验证和分配；第三方赚到稳定币收入，才是协议网络效应的起点。</p>
       </div>
     </section>
 
@@ -698,9 +699,10 @@
         <div class="fact-stack reveal">
           <div class="fact-band"><b>NOSTR</b><strong>社交事实</strong><span>Identity · Follow Graph · Thesis · Signal · Offer · Community · Receipt · Attestation</span></div>
           <div class="fact-band"><b>CHAIN</b><strong>金融事实</strong><span>Asset · Ownership · Execution · Settlement · Treasury · Vesting · Liquidity</span></div>
-          <div class="fact-band"><b>PROVIDERS</b><strong>产品质量</strong><span>Index · Search · Market Data · Risk · Access · Attribution · Routing · Compliance</span></div>
+          <div class="fact-band"><b>PROVIDERS</b><strong>产品质量</strong><span>Index · Market Data · Risk · Attribution · Routing · Bond · SLA · Dispute Resolution</span></div>
         </div>
-        <div class="guardrails reveal"><span>Social Key ≠ Wallet Key</span><span>Agent 身份 ≠ 资金权限</span><span>公共 Relay 永不承载 KYC、私钥与未成交订单</span></div>
+        <div class="guardrails reveal"><span>Social Key ≠ Wallet Key</span><span>Agent 身份 ≠ 资金权限</span><span>收入分成必须对应责任边界</span><span>公共 Relay 永不承载 KYC、私钥与未成交订单</span></div>
+        <p class="source-line">开放接入参照：<a href="https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals">Hyperliquid HIP-3</a> 的部署权、质押与责任约束。</p>
       </div>
     </section>
 
@@ -710,11 +712,11 @@
         <h2 class="reveal">开放图谱不是放弃护城河，而是把护城河推向更高价值层</h2>
         <div class="moat reveal">
           <div class="stairs">
-            <div class="stair"><b>01</b><strong>PORTABLE GRAPH</strong><span>协议开放</span></div>
-            <div class="stair"><b>02</b><strong>VERIFIED OUTCOMES</strong><span>方法与数据复利</span></div>
+            <div class="stair"><b>01</b><strong>VERIFIED OUTCOMES</strong><span>方法与数据复利</span></div>
+            <div class="stair"><b>02</b><strong>EXECUTION + RISK + DATA</strong><span>体验与可靠性</span></div>
             <div class="stair"><b>03</b><strong>DISTRIBUTION DEFAULT</strong><span>Creator / Community 供给</span></div>
-            <div class="stair"><b>04</b><strong>EXECUTION + RISK + DATA</strong><span>体验与可靠性</span></div>
-            <div class="stair"><b>05</b><strong>REVENUE NETWORK</strong><span>结算、归因与生态激励</span></div>
+            <div class="stair"><b>04</b><strong>REVENUE NETWORK</strong><span>结算、归因与生态激励</span></div>
+            <div class="stair"><b>05</b><strong>PORTABLE GRAPH</strong><span>开放加速网络扩张</span></div>
           </div>
           <aside class="gap-list">
             <h3>Competitive gap</h3>
@@ -730,113 +732,93 @@
     <section class="slide" id="s10" data-page="10 / 16">
       <div class="frame">
         <p class="kicker reveal">Business model</p>
-        <h2 class="reveal">先用稳定币赚到真实收入，再让 Token 捕获增长</h2>
+        <h2 class="reveal">三种收入，都遵循同一条可撤销的结算规则</h2>
         <div class="money-flow reveal">
           <div class="revenue-list">
-            <div class="revenue-row"><div><strong>Creator / Community</strong><span>订阅与付费内容</span></div><b>10%–15%</b></div>
-            <div class="revenue-row"><div><strong>Project Team</strong><span>Campaign / Bounty</span></div><b>5%–10%</b></div>
-            <div class="revenue-row"><div><strong>App / Partner</strong><span>Attribution / Settlement</span></div><b>1%–3%</b></div>
-            <div class="revenue-row"><div><strong>Trading / Data / Launch</strong><span>Integrator、API、Provider</span></div><b>协议定价</b></div>
+            <div class="revenue-row"><div><strong>Paid Access</strong><span>Signal、Feed 与 Community 订阅</span></div><b>ACCESS</b></div>
+            <div class="revenue-row"><div><strong>Attributed Trade Fee</strong><span>实际成交触发 Creator / App 分成</span></div><b>ORDER</b></div>
+            <div class="revenue-row"><div><strong>Project / Launch Campaign</strong><span>发行、增长与流动性服务</span></div><b>CAMPAIGN</b></div>
           </div>
-          <div class="net-box"><strong>Net Platform Revenue</strong><small>扣除外部分成、执行成本、退款、税费与风险准备</small></div>
+          <div class="net-box"><strong>Revenue Code</strong><small>Signal × Creator × Clan × Client × Venue × Split</small></div>
           <div class="split-boxes">
-            <div class="split-box"><b>COMPANY REVENUE</b><p>团队、产品、市场、法律与基础设施。</p></div>
-            <div class="split-box"><b>PROTOCOL ROUTER</b><p>公开政策下的协议收入与生态回流。</p></div>
+            <div class="split-box"><b>USER CONTROL</b><p>预先批准收费上限，随时撤销，不隐藏加价。</p></div>
+            <div class="split-box"><b>DETERMINISTIC SETTLEMENT</b><p>Trade Receipt 触发稳定币结算，结果可查询、可审计。</p></div>
           </div>
         </div>
-        <p class="source-line">费率均为 V0.1 建模范围，不代表最终定价。Token 不是强制支付媒介。详见 <a href="./tokenomics.html">Tokenomics V0.1</a>。</p>
+        <p class="source-line">具体费率留在 Data Room 验证；投资人版先证明谁授权、何时收费、如何撤销与如何结算。Token 不是强制支付媒介。</p>
       </div>
     </section>
 
     <section class="slide dark" id="s11" data-page="11 / 16">
       <div class="frame">
         <p class="kicker reveal">Token value capture</p>
-        <h2 class="reveal">只有业务先创造收入，Token 才开始捕获价值</h2>
+        <h2 class="reveal">Token 放大已运转的收入网络，而不是创造一个</h2>
         <div class="token-route reveal">
           <div class="route-line">
-            <div class="route-step"><b>NET APP REVENUE</b><strong>真实净收入</strong><span>业务先成立</span></div>
-            <div class="route-step"><b>ROUTER</b><strong>5% / 15% / 25%</strong><span>冷启动 / 增长 / 成熟</span></div>
-            <div class="route-step"><b>BUYBACK</b><strong>5% / 20% / 30%</strong><span>占 Router 的阶段比例</span></div>
+            <div class="route-step"><b>STABLECOIN REVENUE</b><strong>产品先赚钱</strong><span>订阅 · 归因交易 · Campaign</span></div>
+            <div class="route-step"><b>PUBLIC ROUTER</b><strong>规则先确定</strong><span>治理上限 · 延迟生效 · 可审计</span></div>
+            <div class="route-step"><b>TOKEN ACTION</b><strong>网络再捕获</strong><span>Growth · Buyback · Burn</span></div>
           </div>
           <div class="allocation">
-            <div><strong>70%</strong><b>GROWTH VAULT</b><span>奖励 Creator、Community、User、Developer、Partner 与 Verifier 的有效贡献。</span></div>
-            <div><strong>30%</strong><b>BURN</b><span>降低总供应，但不承诺 Token 价格底线。</span></div>
+            <div><strong>GROWTH</strong><b>WORKING NETWORK</b><span>只奖励被消费的 Signal、第三方净收入、Provider SLA 与有效验证。</span></div>
+            <div><strong>VALUE</strong><b>OBSERVABLE CAPTURE</b><span>收入触发公开 Buyback / Burn 规则，但不承诺 Token 价格底线。</span></div>
           </div>
         </div>
-        <p class="source-line">Stake-to-Benefit：费率折扣 · API 容量 · Reward 上限 · Provider Bond · Governance。无固定 APR，不奖励原始交易量。</p>
+        <p class="source-line">机制原则：稳定币先产生真实收入；Token 不设固定 APR、不奖励原始交易量、不作为唯一支付媒介。详见 <a href="./tokenomics.html">Tokenomics V0.1</a>。</p>
       </div>
     </section>
 
     <section class="slide" id="s12" data-page="12 / 16">
       <div class="frame">
-        <p class="kicker reveal">Illustrative mechanism test</p>
-        <h2 class="reveal">随着业务成熟，收入捕获率从 0.25% 提升至 7.5%</h2>
-        <div class="scenario-layout reveal">
-          <div class="chart" aria-label="Buyback 占 Net App Revenue 比例">
-            <div class="bar-row"><b>COLD</b><div class="bar-track"><div class="bar" style="--w:3.33%"></div></div><strong>0.25%</strong></div>
-            <div class="bar-row"><b>GROWTH</b><div class="bar-track"><div class="bar" style="--w:40%"></div></div><strong>3.0%</strong></div>
-            <div class="bar-row"><b>MATURE</b><div class="bar-track"><div class="bar" style="--w:100%"></div></div><strong>7.5%</strong></div>
-            <div class="chart-label">Buyback Budget as % of Net App Revenue</div>
-          </div>
-          <div class="scenario-list">
-            <div class="scenario-card"><b>COLD</b><div><strong>$1.2M</strong><span>NET REVENUE</span></div><div><strong>$3K</strong><span>BUYBACK</span></div><div><strong>$2.1K / $0.9K</strong><span>VAULT / BURN</span></div></div>
-            <div class="scenario-card"><b>GROWTH</b><div><strong>$6M</strong><span>NET REVENUE</span></div><div><strong>$180K</strong><span>BUYBACK</span></div><div><strong>$126K / $54K</strong><span>VAULT / BURN</span></div></div>
-            <div class="scenario-card"><b>MATURE</b><div><strong>$24M</strong><span>NET REVENUE</span></div><div><strong>$1.8M</strong><span>BUYBACK</span></div><div><strong>$1.26M / $540K</strong><span>VAULT / BURN</span></div></div>
-            <div class="disclaimer">机制敏感度演算，不是收入、Token 价格或投资回报预测。</div>
-          </div>
+        <p class="kicker reveal">Utility / TGE discipline</p>
+        <h2 class="reveal">TGE 由产品与收入门槛触发，不由日期触发</h2>
+        <div class="fact-stack reveal">
+          <div class="fact-band"><b>UTILITY</b><strong>Stake to Benefit</strong><span>费率折扣 · API 容量 · Reward 上限 · Provider Bond · Governance</span></div>
+          <div class="fact-band"><b>NON-NEGOTIABLE</b><strong>先有收入</strong><span>不强制 Token 支付 · 不设固定 APR · 不用排放补贴未经验证的产品</span></div>
+          <div class="fact-band"><b>TGE GATES</b><strong>再做流动性</strong><span>3–6 个月 Shadow Tokenomics · 正贡献毛利 · 多个独立接入方 · 第一方 App 外产生可归因收入</span></div>
         </div>
+        <div class="guardrails reveal"><span>Points 不承诺固定兑换</span><span>Team 与 Investor 单独披露</span><span>Cliff / Vesting / Governance 公开</span></div>
+        <p class="source-line">完整参数与敏感度演算保留在 <a href="./tokenomics.html">Tokenomics V0.1</a>，不占用核心投资叙事。</p>
       </div>
     </section>
 
     <section class="slide" id="s13" data-page="13 / 16">
       <div class="frame">
-        <p class="kicker reveal">Token supply · V0.1</p>
-        <h2 class="reveal">供应设计偏向生态增长，也延迟内部人流动性</h2>
-        <div class="supply-layout reveal">
-          <div>
-            <div class="donut"><strong>1B<small>FIXED SUPPLY</small></strong></div>
-            <div class="legend">
-              <span style="--c:var(--teal)">Community / Ecosystem 50%</span>
-              <span style="--c:var(--mint)">Treasury 15%</span>
-              <span style="--c:var(--ink-deep)">Team + Investors 30%</span>
-              <span style="--c:#c8c6bd">Liquidity 5%</span>
-            </div>
-          </div>
-          <div class="term-list">
-            <div class="term"><strong>10%</strong><b>TGE 初始流通</b></div>
-            <div class="term"><strong>1Y</strong><b>Team / Investor 最低 Cliff</b></div>
-            <div class="term"><strong>8Y</strong><b>Growth Emission 递减窗口</b></div>
-            <div class="term"><strong>3–6M</strong><b>TGE 前 Shadow Tokenomics</b></div>
-            <p class="disclaimer" style="margin-top:24px">Points 不承诺固定兑换；所有参数需经财务、反女巫与法律评估。</p>
-          </div>
+        <p class="kicker reveal">Proof plan</p>
+        <h2 class="reveal">本轮资金要买来三类可审计证据</h2>
+        <div class="phases reveal">
+          <article class="phase"><b>01 · DEMAND</b><h3>用户愿意为 Verified Signal 付费并行动</h3><p>30 日付费复购 · Signal-to-Trade 转化 · Creator 稳定币收入</p><hr><strong>证明产品不是一个只被浏览的 Feed。</strong></article>
+          <article class="phase"><b>02 · INTEGRITY</b><h3>每笔价值能够被可信归因与结算</h3><p>Receipt 覆盖率 · 争议后归因准确率 · 正贡献毛利</p><hr><strong>证明 Creator、Clan 与 App 可以放心分账。</strong></article>
+          <article class="phase"><b>03 · ADOPTION</b><h3>网络价值可以发生在第一方 App 之外</h3><p>独立 App / Bot 接入 · 外部归因收入占比 · Provider SLA</p><hr><strong>证明协议是网络，而不只是产品功能。</strong></article>
         </div>
+        <div class="gate reveal"><b>PROOF BEFORE PLATFORM：</b>先验证一个不可替代的交易动作，再扩大协议、Provider 与 Token 的边界。</div>
       </div>
     </section>
 
     <section class="slide" id="s14" data-page="14 / 16">
       <div class="frame">
         <p class="kicker reveal">Go-to-market</p>
-        <h2 class="reveal">先用高质量供给穿透用户，再把分发开放给生态</h2>
+        <h2 class="reveal">先手工赢得一个高质量 Beachhead，再开放分发</h2>
         <div class="phases reveal">
-          <article class="phase"><b>01 · CREATORS + CLANS</b><h3>有公开记录的 Trader、Agent 与活跃交易社区</h3><p>Paid Signal · Verified Receipt · Community Revenue</p><hr><strong>证明用户愿意为可信决策付费。</strong></article>
-          <article class="phase"><b>02 · APPS + BOTS</b><h3>Wallet、Trading Bot、第三方 Client 与 Verifier</h3><p>SDK · Attribution · Settlement · API Capacity</p><hr><strong>证明价值不只发生在第一方 App。</strong></article>
-          <article class="phase"><b>03 · PROJECTS + LAUNCHPADS</b><h3>Meme / Altcoin Team 与发行、交易 Provider</h3><p>Campaign · Project Hub · Launch Discovery</p><hr><strong>把预算、发行与交易分发接入同一网络。</strong></article>
+          <article class="phase"><b>01 · BEACHHEAD</b><h3>20–30 个有公开记录的 Trader / Agent，3–5 个 Clan</h3><p>人工验证 · Paid Signal · Stablecoin Settlement</p><hr><strong>跑通高信任、高意图的付费交易闭环。</strong></article>
+          <article class="phase"><b>02 · DISTRIBUTION</b><h3>Wallet、Trading Bot、第三方 Client 与 Verifier</h3><p>SDK · Revenue Code · Attribution · API Capacity</p><hr><strong>让第三方从真实用户活动中获得收入。</strong></article>
+          <article class="phase"><b>03 · MARKET EXPANSION</b><h3>Meme / Altcoin Team、Launchpad 与交易 Provider</h3><p>Campaign · Project Hub · Launch Discovery</p><hr><strong>把预算、发行与流动性接入同一声誉网络。</strong></article>
         </div>
-        <p class="manifesto reveal">Nostr 是开放基础设施，不是获客渠道；增长从 Creator、Clan 与交易价值开始。</p>
+        <p class="manifesto reveal">Nostr 是可迁移的协调层，不是获客渠道；增长从 Creator、Clan 与可验证交易价值开始。</p>
       </div>
     </section>
 
     <section class="slide" id="s15" data-page="15 / 16">
       <div class="frame">
-        <p class="kicker reveal">Roadmap / round unlocks</p>
-        <h2 class="reveal">本轮资金的目标：把协议设计推进到可验证的网络采用</h2>
+        <p class="kicker reveal">Roadmap / de-risking</p>
+        <h2 class="reveal">本轮资金不是购买功能清单，而是逐阶段降低风险</h2>
         <div class="roadmap reveal">
-          <article class="road-step"><b>PHASE 0</b><h3>协议边界</h3><p>Schema · Key 分离<br>Relay 恢复 · Conformance</p><strong>退出：第三方可重建公开数据</strong></article>
-          <article class="road-step"><b>PHASE 1</b><h3>可信交易 MVP</h3><p>Feed · Verified Card<br>手动交易 · 独立 Verifier</p><strong>退出：完成可信发现到复盘</strong></article>
-          <article class="road-step"><b>PHASE 2</b><h3>收入闭环</h3><p>Paid Channel · Attribution<br>稳定币结算 · Public Community</p><strong>退出：第三方 Offer 可被消费</strong></article>
-          <article class="road-step"><b>PHASE 3</b><h3>生态扩张</h3><p>Project Hub · Clan<br>Launchpad Adapter · Campaign</p><strong>退出：Provider 可比较与替换</strong></article>
+          <article class="road-step"><b>PHASE 0</b><h3>System Truth</h3><p>Schema · Key 分离<br>Relay 恢复 · Conformance</p><strong>证据：第三方可重建公开数据</strong></article>
+          <article class="road-step"><b>PHASE 1</b><h3>Paid Demand</h3><p>Verified Card · Paid Signal<br>手动交易 · 独立 Verifier</p><strong>证据：复购、转化与 Receipt 覆盖</strong></article>
+          <article class="road-step"><b>PHASE 2</b><h3>Revenue Network</h3><p>Revenue Code · Attribution<br>稳定币结算 · Public Community</p><strong>证据：归因准确与正贡献毛利</strong></article>
+          <article class="road-step"><b>PHASE 3</b><h3>Open Distribution</h3><p>SDK · App / Bot<br>Provider Bond · Launchpad Adapter</p><strong>证据：外部收入占比与 Provider SLA</strong></article>
         </div>
-        <div class="gate reveal"><b>TGE GATE：</b>3–6 个月 Shadow Tokenomics · 正贡献毛利 · 多个独立接入方 · 第一方 App 外活动建议达到 25%–40%</div>
+        <div class="gate reveal"><b>TGE GATE：</b>3–6 个月 Shadow Tokenomics · 正贡献毛利 · 多个独立接入方 · 第一方 App 外产生持续可归因收入</div>
       </div>
     </section>
 
@@ -845,12 +827,12 @@
         <p class="kicker reveal">The investment case</p>
         <h1 class="reveal" style="font-size:clamp(48px,7vw,92px)">Build the category,<br><span class="accent">not another closed app.</span></h1>
         <div class="closing-grid reveal">
-          <article class="closing-item"><b>01</b><h3>Portable graph</h3><p>用户、Creator 与 Community 不再从零开始。</p></article>
-          <article class="closing-item"><b>02</b><h3>Verified value</h3><p>交易结果、归因与分账形成可审计闭环。</p></article>
-          <article class="closing-item"><b>03</b><h3>Revenue-backed network</h3><p>真实收入驱动增长，而不是用排放制造增长。</p></article>
+          <article class="closing-item"><b>01 · DEMAND</b><h3>Will users pay?</h3><p>Verified Signal 产生复购、交易行动与 Creator 收入。</p></article>
+          <article class="closing-item"><b>02 · INTEGRITY</b><h3>Can value be proven?</h3><p>Receipt、归因与稳定币分账形成可审计闭环。</p></article>
+          <article class="closing-item"><b>03 · ADOPTION</b><h3>Can the network outlive the app?</h3><p>第三方接入并在第一方 App 之外持续获得收入。</p></article>
         </div>
-        <div class="ask reveal">当前目标：融资推进 Phase 0–2，并引入 Trading、Wallet、Nostr、Launchpad 与 Creator 生态的设计伙伴。</div>
-        <p class="source-line">团队背景、融资金额与条款待创始人在正式路演版补充。本 Deck 不构成 Token 发行、收益或投资承诺。</p>
+        <div class="ask reveal">本轮不是为 Token 上市；而是为证明用户付费、价值可归因、第三方能赚钱。</div>
+        <p class="source-line">融资金额、Runway、团队背景与条款待创始人在正式路演版补充。本 Deck 不构成 Token 发行、收益或投资承诺。</p>
       </div>
     </section>
   </main>
